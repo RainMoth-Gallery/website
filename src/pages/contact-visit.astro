@@ -24,6 +24,7 @@ const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
           {settings.siteName}<br />{settings.address.street}<br />{settings.address.town} {settings.address.state} {settings.address.postcode}
         </address>
         {settings.address.directions && <p class="muted" style="margin-top: 8px">{settings.address.directions}</p>}
+        {settings.tripadvisorUrl && <p style="margin-top: 8px">Enjoyed your visit? <a href={settings.tripadvisorUrl} target="_blank" rel="noopener">Leave us a review on Tripadvisor</a>.</p>}
       </div>
       <div>
         <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 10px">Contact</h2>

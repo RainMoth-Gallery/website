@@ -48,7 +48,7 @@ const jsonLd = {
     closes: h.close,
   })),
   openingHours: hours.map((h) => `${dayMap[h.day] ?? h.day} ${h.open}-${h.close}`),
-  sameAs: (settings.socials as Array<{ url: string }>).map((s) => s.url).filter(Boolean),
+  sameAs: [...(settings.socials as Array<{ url: string }>).map((s) => s.url), settings.tripadvisorUrl].filter(Boolean),
   parentOrganization: { '@type': 'Organization', name: settings.organisation },
 };
 ---

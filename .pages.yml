@@ -444,6 +444,10 @@ content:
             options:
               values: [facebook, instagram, tiktok, youtube, x, linkedin, other]
           - { name: url, label: Full web address, type: string, required: true }
+      - name: tripadvisorUrl
+        label: Tripadvisor page
+        type: string
+        description: "Full web address of the gallery's Tripadvisor page. Shows a review link on the Contact + Visit page. Leave empty to hide it."
       - { name: accessibility, label: Access information, type: text }
       - name: web3formsKey
         label: Web3Forms access key
