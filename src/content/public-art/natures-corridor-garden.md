@@ -2,7 +2,9 @@
 title: Nature's Corridor garden
 artist: Michael Black, Anthony Leske, Alan Key and Julie Shaw
 location: Rain Moth Gallery garden
-image: /images/uploads/Public-Art_RainMoth_Natures_corridor-garden_WEB.jpg
+image: >-
+  /images/uploads/Out door
+  art/Public-Art_RainMoth_Natures_corridor-garden_WEB.jpg
 order: 3
 draft: false
 ---
