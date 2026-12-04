@@ -116,3 +116,25 @@ export const telHref = () => `tel:${settings.phone.replace(/[^\d+]/g, '')}`;
 /** Earthy placeholder tones from the logo, used where a photo hasn't been added yet. */
 export const tones = ['#8f2f22', '#4f5b32', '#5a3f2b', '#2f4a52', '#7a5a1e', '#3d3550', '#a8693a', '#6b7a2e'];
 export const tone = (i: number) => tones[i % tones.length];
+
+/** Visible stories, newest first. */
+export async function storiesList() {
+  return (await getCollection('stories')).filter(visible).sort((a, b) => +b.data.date - +a.data.date);
+}
+
+/** Plain text from CMS rich text (HTML), cut to a whole word. */
+export function excerpt(html: string, max = 220): string {
+  const text = html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,;:.]$/, '') + '…';
+}
+
+/** A pull quote typed with or without quote marks shows with curly quotes. */
+export const quoted = (q: string) => `“${q.trim().replace(/^["“”']+|["“”']+$/g, '')}”`;

@@ -1,6 +1,6 @@
 ---
 import SocialIcons from './SocialIcons.astro';
-import { settings } from '../lib/site';
+import { settings, storiesList } from '../lib/site';
 const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 const whatsOn = [
@@ -8,9 +8,12 @@ const whatsOn = [
   { label: 'Events', href: '/whats-on/events/' },
   { label: 'Workshops', href: '/whats-on/workshops/' },
 ];
+// The Stories link only shows once at least one story is published.
+const hasStories = (await storiesList()).length > 0;
 const links = [
   { label: 'Artists', href: '/artists/' },
   { label: 'Public Art', href: '/public-art/' },
+  ...(hasStories ? [{ label: 'Stories', href: '/stories/' }] : []),
   { label: 'Gallery Shop', href: '/gallery-shop/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact + Visit', href: '/contact-visit/' },

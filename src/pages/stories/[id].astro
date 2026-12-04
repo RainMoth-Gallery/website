@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { visible, excerpt, monthYear, quoted } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('stories')).filter(visible);
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const description = d.summary || d.subtitle || excerpt(d.sections[0]?.text ?? '', 155);
+---
+<Layout title={d.title} description={description} image={d.image || undefined}>
+  <p style="padding-top: 16px"><a class="muted" href="/stories/" style="text-decoration:none">← All stories</a></p>
+  <article class="story">
+    <header class="story__head">
+      <p class="eyebrow">Stories</p>
+      <h1>{d.title}</h1>
+      {d.subtitle && <p class="story__subtitle">{d.subtitle}</p>}
+      <p class="story__byline">{[d.author && `Written by ${d.author}`, monthYear(d.date)].filter(Boolean).join(' · ')}</p>
+    </header>
+
+    {d.sections.map((s) => {
+      const hasAside = Boolean(s.quote || s.photos.length);
+      return (
+        <section class:list={['story__section', `story__section--${s.layout}`, { 'story__section--solo': !hasAside }]}>
+          <div class="story__text prose" set:html={s.text} />
+          {hasAside && (
+            <div class="story__aside">
+              {s.quote && <p class="story__quote">{quoted(s.quote)}</p>}
+              {s.photos.length > 0 && (
+                <figure class="story__figure">
+                  <div class:list={['story__photos', { 'story__photos--multi': s.photos.length > 1 }]}>
+                    {s.photos.map((p) => <img src={p.image} alt={p.alt || s.caption || d.title} loading="lazy" decoding="async" />)}
+                  </div>
+                  {s.caption && <figcaption>{s.caption}</figcaption>}
+                </figure>
+              )}
+            </div>
+          )}
+        </section>
+      );
+    })}
+
+    <footer class="story__foot">
+      <a class="btn" href="/stories/">More stories</a>
+      <a class="btn btn--solid" href="/contact-visit/">Visit the gallery</a>
+    </footer>
+  </article>
+</Layout>

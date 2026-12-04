@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { storiesList, excerpt, monthYear, tone } from '../../lib/site';
+const stories = await storiesList();
+---
+<Layout title="Stories" description="Stories about the people, artists and history behind Rain Moth Gallery, Waikerie.">
+  <section class="page-intro">
+    <h1>Stories</h1>
+    <p class="lead">The people, artists and history behind Rain Moth Gallery.</p>
+  </section>
+
+  <section class="section" style="border-top: 1px solid var(--line); padding-top: 8px">
+    {stories.length === 0 && <p class="empty">Our first story is on its way. Check back soon.</p>}
+    {stories.map((s, i) => {
+      const d = s.data;
+      const href = `/stories/${s.id}/`;
+      const intro = d.summary || excerpt(d.sections[0]?.text ?? '');
+      return (
+        <article class="story-item">
+          <a class="story-item__media" href={href} tabindex="-1" aria-hidden="true">
+            <Photo src={d.image} alt="" colour={tone(i)} label="Story" />
+          </a>
+          <div class="story-item__body">
+            <p class="card__meta">{[d.author && `By ${d.author}`, monthYear(d.date)].filter(Boolean).join(' · ')}</p>
+            <h2><a href={href}>{d.title}</a></h2>
+            {intro && <p>{intro}</p>}
+            <a class="text-link" href={href}>Read the story <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+</Layout>

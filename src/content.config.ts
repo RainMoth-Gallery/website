@@ -109,4 +109,36 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { exhibitions, events, workshops, artists, publicArt, pages };
+// Stories: long-form articles. The page address comes from the "slug" field (Astro uses it as the id),
+// so it stays fixed even if the title or file name changes. Important for printed QR codes.
+const stories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
+  schema: z.object({
+    title: z.string(),
+    slug: text,
+    author: text,
+    subtitle: text,
+    date: date,
+    image: text,
+    imageAlt: text,
+    summary: text,
+    sections: z
+      .array(
+        z.object({
+          text: text,
+          quote: text,
+          photos: z
+            .array(z.object({ image: text, alt: text }))
+            .nullish()
+            .transform((v) => (v ?? []).filter((p) => p.image)),
+          caption: text,
+          layout: z.string().nullish().transform((v) => (v === 'wide' ? 'wide' : 'beside')),
+        }),
+      )
+      .nullish()
+      .transform((v) => v ?? []),
+    draft: flag,
+  }),
+});
+
+export const collections = { exhibitions, events, workshops, artists, publicArt, pages, stories };
