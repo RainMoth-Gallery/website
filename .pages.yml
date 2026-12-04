@@ -217,26 +217,6 @@ content:
     fields:
       - { name: welcomeTitle, label: Welcome heading, type: string }
       - { name: welcomeText, label: Welcome text, type: text, description: Leave a blank line between paragraphs. }
-      - name: changeover
-        label: Changeover slide
-        type: object
-        description: Shown on the homepage slideshow only on days when one exhibition has finished and the next has not started. It never appears in the exhibition lists.
-        fields:
-          - { name: enabled, label: Show this slide between exhibitions, type: boolean, default: true }
-          - { name: kicker, label: Small heading, type: string, description: "e.g. Between exhibitions" }
-          - { name: title, label: Heading, type: string }
-          - { name: text, label: Short message, type: text, description: The date the next exhibition opens is added automatically. }
-          - { name: image, label: Photo, type: image }
-          - name: featureColour
-            label: Panel colour
-            type: select
-            options:
-              values:
-                - { name: "", label: Mustard (default) }
-                - { name: "#e8a63c", label: Orange }
-                - { name: "#c9cf9a", label: Sage }
-                - { name: "#d9c3a0", label: Sand }
-                - { name: "#9fc0d6", label: River blue }
       - name: tiles
         label: Photo tiles
         type: object
@@ -248,6 +228,30 @@ content:
           - { name: label, label: Label, type: string, required: true }
           - { name: link, label: Link, type: string, description: "A page on this site, e.g. /whats-on/events/" }
           - { name: image, label: Photo, type: image }
+
+  - name: changeover
+    label: Gallery closed slide
+    type: file
+    path: src/data/changeover.json
+    format: json
+    description: The first homepage slide on days when one exhibition has finished and the next has not started. It shows and hides by itself from the exhibition dates. It never appears in the exhibition lists.
+    fields:
+      - { name: enabled, label: Show this slide between exhibitions, type: boolean, default: true }
+      - { name: kicker, label: Small heading, type: string, description: "e.g. Between exhibitions" }
+      - { name: title, label: Heading, type: string, description: "e.g. Changing over, or Gallery closed" }
+      - { name: showOpening, label: "Show the next opening date (e.g. Opens 5 DEC 2026)", type: boolean, default: true, description: Taken from the next exhibition's start date. }
+      - { name: text, label: Short message, type: text }
+      - { name: image, label: Photo, type: image }
+      - name: featureColour
+        label: Panel colour
+        type: select
+        options:
+          values:
+            - { name: "", label: Mustard (default) }
+            - { name: "#e8a63c", label: Orange }
+            - { name: "#c9cf9a", label: Sage }
+            - { name: "#d9c3a0", label: Sand }
+            - { name: "#9fc0d6", label: River blue }
 
   - name: shop
     label: Gallery Shop page

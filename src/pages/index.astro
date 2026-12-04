@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import HoursTable from '../components/HoursTable.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import home from '../data/home.json';
+import changeover from '../data/changeover.json';
 import { settings, exhibitionsByStatus, dateRange, shortDate, tone, addressLine } from '../lib/site';
 
 const { current, upcoming, past } = await exhibitionsByStatus();
@@ -33,13 +34,13 @@ const exhibitionSlide = (e: (typeof current)[number], strong: string): Slide => 
 });
 
 // A changeover day is a day with no exhibition on, after at least one has finished. The slide comes from
-// the Homepage settings, not from an exhibition entry, so it never shows up in the exhibition lists.
-const co = home.changeover;
+// its own CMS entry ("Gallery closed slide"), not from an exhibition, so it never shows up in the exhibition lists.
+const co = changeover as { enabled?: boolean; kicker?: string; title?: string; showOpening?: boolean; text?: string; image?: string; featureColour?: string };
 const isChangeover = co?.enabled !== false && current.length === 0 && past.length > 0;
 const changeoverSlide: Slide[] = isChangeover ? [{
   kicker: co?.kicker || 'Between exhibitions',
   title: co?.title || 'Changing over',
-  dates: upcoming[0] ? `Opens ${shortDate(upcoming[0].data.start)}` : undefined,
+  dates: co?.showOpening !== false && upcoming[0] ? `Opens ${shortDate(upcoming[0].data.start)}` : undefined,
   text: co?.text,
   href: '/whats-on/exhibitions/',
   button: "See what's on",
@@ -61,7 +62,7 @@ const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
         {slides.map((slide, i) => (
           <article class={`feature__slide ${i === 0 ? 'is-active' : ''}`} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
             <div class="feature__media">
-              <Photo src={slide.image} alt={slide.title} label="Exhibition image" colour={tone(i + 1)} eager={i === 0} />
+              <Photo src={slide.image} alt={slide.title} label="Exhibition image" colour={tone(i + 1)} eager />
             </div>
             <div class="feature__panel" style={slide.colour ? `background:${slide.colour}` : undefined}>
               <p class="feature__kicker">{slide.kicker}{slide.kickerStrong && <> <strong>{slide.kickerStrong}</strong></>}</p>

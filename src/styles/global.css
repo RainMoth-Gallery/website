@@ -112,11 +112,13 @@ a:hover { color: var(--red); }
 
 /* Home: feature slideshow */
 .feature { position: relative; margin-top: 24px; }
-.feature__stage { position: relative; }
-.feature__slide { display: none; flex-wrap: wrap; min-height: 500px; }
-.feature__slide.is-active { display: flex; animation: feature-fade 0.5s ease; }
-@keyframes feature-fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .feature__slide.is-active { animation: none; } }
+/* All slides sit in the same grid cell, so the stage is always as tall as the tallest slide and
+   nothing below it moves. The incoming slide fades in on top; the outgoing one stays fully visible
+   underneath until the fade has finished, so the background never shows through. */
+.feature__stage { position: relative; display: grid; }
+.feature__slide { grid-area: 1 / 1; display: flex; flex-wrap: wrap; min-height: 500px; opacity: 0; visibility: hidden; z-index: 0; transition: opacity 0s linear 0.7s, visibility 0s linear 0.7s; }
+.feature__slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition: opacity 0.7s ease; }
+@media (prefers-reduced-motion: reduce) { .feature__slide, .feature__slide.is-active { transition: none; } }
 .feature__media { flex: 999 1 560px; min-width: 0; min-height: 340px; position: relative; }
 .feature__media .photo { position: absolute; inset: 0; }
 /* Extra right padding keeps the text clear of the next arrow, which sits on the panel's right edge. */
