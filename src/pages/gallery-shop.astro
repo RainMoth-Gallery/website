@@ -35,12 +35,41 @@ const altText = (s: Slide) => [s.category, s.maker].filter(Boolean).join(' by ')
 </Layout>
 
 <script>
+  // Same timing and behaviour as the homepage slideshow: moves on every 5 seconds, pauses while
+  // the pointer is over it or it has keyboard focus, and stays still if the visitor prefers less motion.
+  const AUTO_MS = 5000;
   document.querySelectorAll<HTMLElement>('.slides').forEach((root) => {
     const items = [...root.querySelectorAll<HTMLElement>('.slides__item')];
     if (items.length < 2) return;
     let i = 0;
-    const show = (n: number) => { items[i].classList.remove('is-active'); i = (n + items.length) % items.length; items[i].classList.add('is-active'); };
-    root.querySelector('.feature__nav--prev')?.addEventListener('click', () => show(i - 1));
-    root.querySelector('.feature__nav--next')?.addEventListener('click', () => show(i + 1));
+    let timer: number | undefined;
+    let paused = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const show = (n: number) => {
+      items[i].classList.remove('is-active');
+      i = (n + items.length) % items.length;
+      items[i].classList.add('is-active');
+    };
+    const stop = () => { if (timer !== undefined) { window.clearInterval(timer); timer = undefined; } };
+    const start = () => {
+      stop();
+      if (paused || reduceMotion.matches || document.hidden) return;
+      timer = window.setInterval(() => show(i + 1), AUTO_MS);
+    };
+    const go = (n: number) => { show(n); start(); };
+
+    root.querySelector('.feature__nav--prev')?.addEventListener('click', () => go(i - 1));
+    root.querySelector('.feature__nav--next')?.addEventListener('click', () => go(i + 1));
+
+    root.addEventListener('mouseenter', () => { paused = true; stop(); });
+    root.addEventListener('mouseleave', () => { paused = false; start(); });
+    root.addEventListener('focusin', () => { paused = true; stop(); });
+    root.addEventListener('focusout', (ev) => {
+      if (!root.contains((ev as FocusEvent).relatedTarget as Node | null)) { paused = false; start(); }
+    });
+    document.addEventListener('visibilitychange', start);
+    reduceMotion.addEventListener('change', start);
+    start();
   });
 </script>
