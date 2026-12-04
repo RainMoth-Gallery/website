@@ -337,8 +337,8 @@ content:
             summary: "{category} | {maker}"
         fields:
           - { name: image, label: Photo, type: image }
-          - { name: category, label: Category, type: string, description: "e.g. Ceramics" }
-          - { name: maker, label: Maker, type: string }
+          - { name: category, label: Category (optional), type: string, description: "e.g. Ceramics. Leave blank for no caption." }
+          - { name: maker, label: Maker (optional), type: string }
 
   - name: pages
     label: About & History

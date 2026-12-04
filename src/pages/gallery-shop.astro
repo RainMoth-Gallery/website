@@ -3,7 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import shop from '../data/shop.json';
 import { tone } from '../lib/site';
-const slides = shop.slides.length ? shop.slides : [{ image: '', category: 'Gallery shop', maker: '' }];
+// Category and Maker are optional in the CMS, so treat missing ones as blank.
+type Slide = { image?: string; category?: string | null; maker?: string | null };
+const slides: Slide[] = shop.slides.length ? shop.slides : [{ image: '', category: 'Gallery shop', maker: '' }];
+const caption = (s: Slide) => [(s.category || '').toUpperCase(), s.maker || ''].filter(Boolean).join(' | ');
+const altText = (s: Slide) => [s.category, s.maker].filter(Boolean).join(' by ') || 'Handmade work from the Rain Moth Gallery shop';
 ---
 <Layout title="Gallery Shop" description="Handmade art, craft and gifts by local Riverland makers, in the Rain Moth Gallery shop, Waikerie.">
   <section class="page-intro page-intro--center"><h1>Gallery Shop</h1></section>
@@ -12,8 +16,8 @@ const slides = shop.slides.length ? shop.slides : [{ image: '', category: 'Galle
     <div class="slides" aria-roledescription="carousel" aria-label="Shop highlights">
       {slides.map((s, i) => (
         <figure class={`slides__item ${i === 0 ? 'is-active' : ''}`} style="margin:0" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-          <Photo src={s.image} alt={[s.category, s.maker].filter(Boolean).join(' by ')} label="Product photo" colour={tone(i + 2)} eager={i === 0} />
-          <figcaption class="slides__caption">{[s.category.toUpperCase(), s.maker].filter(Boolean).join(' | ')}</figcaption>
+          <Photo src={s.image} alt={altText(s)} label="Product photo" colour={tone(i + 2)} eager={i === 0} />
+          {caption(s) && <figcaption class="slides__caption">{caption(s)}</figcaption>}
         </figure>
       ))}
       {slides.length > 1 && (
