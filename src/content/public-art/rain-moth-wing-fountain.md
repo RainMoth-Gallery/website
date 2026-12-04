@@ -3,7 +3,7 @@ title: Rain Moth Wing Fountain
 artist: Dimitri Nickas
 year: "2005"
 location: Rain Moth Gallery garden, Peake Terrace
-image: /images/uploads/Wing_sculpture_WEB.jpg
+image: /images/uploads/Out door art/Wing_sculpture_WEB.jpg
 order: 1
 draft: false
 ---
