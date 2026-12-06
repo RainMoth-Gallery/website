@@ -55,6 +55,8 @@ content:
             - { name: "#c9cf9a", label: Sage }
             - { name: "#d9c3a0", label: Sand }
             - { name: "#9fc0d6", label: River blue }
+      - { name: buttonText, label: Homepage button text (optional), type: string, description: "e.g. Read the Bromley story. Leave blank for: More about this exhibition" }
+      - { name: buttonLink, label: Homepage button link (optional), type: string, description: "A page on this site, e.g. /stories/bromley/, or a full web address starting with https://. Leave blank to link to this exhibition's page." }
       - { name: draft, label: Draft (hide from the live site), type: boolean, default: false }
       - { name: body, label: About the exhibition, type: rich-text }
 
@@ -319,6 +321,59 @@ content:
             - { name: "#c9cf9a", label: Sage }
             - { name: "#d9c3a0", label: Sand }
             - { name: "#9fc0d6", label: River blue }
+      - { name: buttonText, label: Button text (optional), type: string, description: "Leave blank for: See what's on" }
+      - { name: buttonLink, label: Button link (optional), type: string, description: "A page on this site, e.g. /stories/bromley/, or a full web address starting with https://. Leave blank for the exhibitions page." }
+
+  - name: slides
+    label: Homepage extra slides
+    type: file
+    path: src/data/slides.json
+    format: json
+    description: Your own slides for the homepage slideshow, e.g. a story or a special notice. They show alongside the exhibition slides. Use the dates to show a slide for a set time; the site updates just after midnight each day.
+    fields:
+      - name: slides
+        label: Slides
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: show, label: Show this slide, type: boolean, default: true }
+          - name: position
+            label: Where in the slideshow
+            type: select
+            default: after
+            options:
+              values:
+                - { name: first, label: First (before the exhibitions) }
+                - { name: after, label: After the exhibitions }
+          - { name: kicker, label: Small heading (optional), type: string, description: "e.g. New story" }
+          - { name: title, label: Heading, type: string, required: true }
+          - { name: text, label: Short message (optional), type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: buttonText, label: Button text, type: string, description: "e.g. Read the Bromley story. Leave blank for no button." }
+          - { name: buttonLink, label: Button link, type: string, description: "A page on this site, e.g. /stories/bromley/, or a full web address starting with https://" }
+          - name: from
+            label: Show from (optional)
+            type: date
+            options: { format: yyyy-MM-dd }
+            description: Leave blank to show straight away.
+          - name: until
+            label: Show until (optional)
+            type: date
+            options: { format: yyyy-MM-dd }
+            description: Last day the slide shows. Leave blank to keep it up.
+          - name: featureColour
+            label: Panel colour
+            type: select
+            options:
+              values:
+                - { name: "", label: Mustard (default) }
+                - { name: "#e8a63c", label: Orange }
+                - { name: "#c9cf9a", label: Sage }
+                - { name: "#d9c3a0", label: Sand }
+                - { name: "#9fc0d6", label: River blue }
 
   - name: shop
     label: Gallery Shop page

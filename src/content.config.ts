@@ -23,6 +23,8 @@ const exhibitions = defineCollection({
     summary: text,
     opening: text,
     featureColour: text,
+    buttonText: text,
+    buttonLink: text,
     draft: flag,
   }),
 });

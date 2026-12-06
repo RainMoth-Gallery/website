@@ -58,6 +58,7 @@ Set `PUBLIC_SHOW_DRAFTS=true` to include draft entries in a build (useful for pr
 | --- | --- |
 | `src/data/settings.json` | Site Settings: name, site address, hours, closures, contact details, socials, form key |
 | `src/data/home.json`, `src/data/shop.json` | Homepage and Gallery Shop page content |
+| `src/data/slides.json`, `src/data/changeover.json` | Homepage extra slides and the Gallery closed slide |
 | `src/content/*` | Exhibitions, events, workshops, artists, public art, About & History (Markdown) |
 | `public/images/uploads` | Photos uploaded through Pages CMS |
 | `src/pages` | Page templates |
