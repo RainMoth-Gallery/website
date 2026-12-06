@@ -5,19 +5,20 @@ import HoursTable from '../components/HoursTable.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import home from '../data/home.json';
 import changeover from '../data/changeover.json';
-import { settings, exhibitionsByStatus, dateRange, shortDate, tone, addressLine } from '../lib/site';
+import extraSlides from '../data/slides.json';
+import { settings, exhibitionsByStatus, dateRange, shortDate, tone, addressLine, todayISO } from '../lib/site';
 
 const { current, upcoming, past } = await exhibitionsByStatus();
 
 // One shape for every slide, so exhibitions and the changeover slide share the same markup.
 interface Slide {
-  kicker: string;
+  kicker?: string;
   kickerStrong?: string;
   title: string;
   dates?: string;
   text?: string;
-  href: string;
-  button: string;
+  href?: string;
+  button?: string;
   image?: string;
   colour?: string;
 }
@@ -27,56 +28,84 @@ const exhibitionSlide = (e: (typeof current)[number], strong: string): Slide => 
   title: e.data.title,
   dates: dateRange(e.data.start, e.data.end),
   text: e.data.summary,
-  href: `/whats-on/exhibitions/${e.id}/`,
-  button: 'More about this exhibition',
+  href: e.data.buttonLink.trim() || `/whats-on/exhibitions/${e.id}/`,
+  button: e.data.buttonText.trim() || 'More about this exhibition',
   image: e.data.image,
   colour: e.data.featureColour,
 });
 
 // A changeover day is a day with no exhibition on, after at least one has finished. The slide comes from
 // its own CMS entry ("Gallery closed slide"), not from an exhibition, so it never shows up in the exhibition lists.
-const co = changeover as { enabled?: boolean; kicker?: string; title?: string; showOpening?: boolean; text?: string; image?: string; featureColour?: string };
+const co = changeover as { enabled?: boolean; kicker?: string; title?: string; showOpening?: boolean; text?: string; image?: string; featureColour?: string; buttonText?: string; buttonLink?: string };
 const isChangeover = co?.enabled !== false && current.length === 0 && past.length > 0;
 const changeoverSlide: Slide[] = isChangeover ? [{
   kicker: co?.kicker || 'Between exhibitions',
   title: co?.title || 'Changing over',
   dates: co?.showOpening !== false && upcoming[0] ? `Opens ${shortDate(upcoming[0].data.start)}` : undefined,
   text: co?.text,
-  href: '/whats-on/exhibitions/',
-  button: "See what's on",
+  href: co?.buttonLink?.trim() || '/whats-on/exhibitions/',
+  button: co?.buttonText?.trim() || "See what's on",
   image: co?.image,
   colour: co?.featureColour,
 }] : [];
 
+// Extra slides added in the admin ("Homepage extra slides"). Each can be switched off, or shown between two dates.
+// A slide with no button text or no link shows without a button.
+interface ExtraSlide { show?: boolean | null; position?: string | null; kicker?: string | null; title?: string | null; text?: string | null; image?: string | null; buttonText?: string | null; buttonLink?: string | null; from?: string | null; until?: string | null; featureColour?: string | null }
+const today = todayISO();
+const extras = ((extraSlides as { slides?: ExtraSlide[] | null })?.slides ?? []).filter(
+  (s) => s && s.show !== false && s.title?.trim() && (!s.from || s.from <= today) && (!s.until || s.until >= today),
+);
+const extraSlide = (s: ExtraSlide): Slide => {
+  const button = s.buttonText?.trim();
+  const href = s.buttonLink?.trim();
+  return {
+    kicker: s.kicker?.trim() || undefined,
+    title: s.title!.trim(),
+    text: s.text?.trim() || undefined,
+    href: button && href ? href : undefined,
+    button: button && href ? button : undefined,
+    image: s.image || undefined,
+    colour: s.featureColour || undefined,
+  };
+};
+
 const slides: Slide[] = [
+  ...extras.filter((s) => s.position === 'first').map(extraSlide),
   ...changeoverSlide,
   ...current.map((e) => exhibitionSlide(e, 'now showing')),
   ...upcoming.slice(0, 2).map((e) => exhibitionSlide(e, 'coming soon')),
+  ...extras.filter((s) => s.position !== 'first').map(extraSlide),
 ];
+
+// Links to other websites open in a new tab.
+const external = (href?: string) => !!href && /^https?:\/\//i.test(href);
 const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
 ---
 <Layout>
   {slides.length > 0 ? (
-    <section class="feature" aria-roledescription="carousel" aria-label="Exhibitions">
+    <section class="feature" aria-roledescription="carousel" aria-label="Featured">
       <div class="feature__stage">
         {slides.map((slide, i) => (
           <article class={`feature__slide ${i === 0 ? 'is-active' : ''}`} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
             <div class="feature__media">
-              <Photo src={slide.image} alt={slide.title} label="Exhibition image" colour={tone(i + 1)} eager />
+              <Photo src={slide.image} alt={slide.title} label="Slide image" colour={tone(i + 1)} eager />
             </div>
             <div class="feature__panel" style={slide.colour ? `background:${slide.colour}` : undefined}>
-              <p class="feature__kicker">{slide.kicker}{slide.kickerStrong && <> <strong>{slide.kickerStrong}</strong></>}</p>
+              {(slide.kicker || slide.kickerStrong) && <p class="feature__kicker">{slide.kicker}{slide.kickerStrong && <> <strong>{slide.kickerStrong}</strong></>}</p>}
               <h1 class="feature__title">{slide.title}</h1>
               {slide.dates && <p class="feature__dates">{slide.dates}</p>}
               {slide.text && <p class="feature__text">{slide.text}</p>}
-              <div><a class="btn" href={slide.href}>{slide.button}</a></div>
+              {slide.href && slide.button && (
+                <div><a class="btn" href={slide.href} {...(external(slide.href) ? { target: '_blank', rel: 'noopener' } : {})}>{slide.button}</a></div>
+              )}
             </div>
           </article>
         ))}
         {slides.length > 1 && (
           <>
-            <button class="feature__nav feature__nav--prev" type="button" aria-label="Previous exhibition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button class="feature__nav feature__nav--next" type="button" aria-label="Next exhibition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="feature__nav feature__nav--prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="feature__nav feature__nav--next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </>
         )}
       </div>
