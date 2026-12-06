@@ -17,6 +17,8 @@ const links = [
   { label: 'Gallery Shop', href: '/gallery-shop/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact + Visit', href: '/contact-visit/' },
+  // One sign-in for volunteers, artists and the committee. Address is in Site Settings.
+  ...(settings.portalUrl ? [{ label: 'Portal', href: settings.portalUrl }] : []),
 ];
 ---
 <header class="site-header wrap">

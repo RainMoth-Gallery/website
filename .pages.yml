@@ -447,7 +447,7 @@ content:
       - name: portalUrl
         label: Volunteer and artist portal
         type: string
-        description: "Web address of the sign-in portal for volunteers, artists and the committee. Shows sign-in links in the footer and on the About page. Leave empty to hide them."
+        description: "Web address of the sign-in portal for volunteers, artists and the committee. Shows a Portal link in the top menu, the footer and the About page. Leave empty to hide them."
       - name: tripadvisorUrl
         label: Tripadvisor page
         type: string
