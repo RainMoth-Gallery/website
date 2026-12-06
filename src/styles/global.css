@@ -260,3 +260,4 @@ a.card:hover .card__title { color: var(--red); }
   .story__section { grid-template-columns: minmax(0, 1fr); }
   .story__aside { max-width: 560px; }
 }
+.site-footer__portal a { color: inherit; }

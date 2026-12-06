@@ -444,6 +444,10 @@ content:
             options:
               values: [facebook, instagram, tiktok, youtube, x, linkedin, other]
           - { name: url, label: Full web address, type: string, required: true }
+      - name: portalUrl
+        label: Volunteer and artist portal
+        type: string
+        description: "Web address of the sign-in portal for volunteers, artists and the committee. Shows sign-in links in the footer and on the About page. Leave empty to hide them."
       - name: tripadvisorUrl
         label: Tripadvisor page
         type: string

@@ -8,6 +8,11 @@ const year = new Date().getFullYear();
   <SocialIcons />
   <img src="/images/logo.jpg" alt="" width="56" height="65" class="site-footer__logo" />
   <p class="site-footer__address">{settings.siteName} · {addressLine()}</p>
+  {settings.portalUrl && (
+    <p class="site-footer__small site-footer__portal">
+      <a href={settings.portalUrl}>Volunteer sign in</a> · <a href={`${settings.portalUrl.replace(/\/$/, '')}/artist`}>Artist sign in</a>
+    </p>
+  )}
   <p class="site-footer__small">Run by volunteers of {settings.organisation} · © {year}</p>
   </div>
 </footer>
