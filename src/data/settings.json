@@ -13,22 +13,66 @@
   "phone": "0435 648 282",
   "email": "rainmothgallery.waikerie@gmail.com",
   "hours": [
-    { "day": "Monday", "closed": false, "open": "10:30", "close": "14:30" },
-    { "day": "Tuesday", "closed": false, "open": "10:30", "close": "14:30" },
-    { "day": "Wednesday", "closed": false, "open": "10:30", "close": "14:30" },
-    { "day": "Thursday", "closed": false, "open": "10:30", "close": "14:30" },
-    { "day": "Friday", "closed": false, "open": "10:30", "close": "14:30" },
-    { "day": "Saturday", "closed": false, "open": "10:00", "close": "13:00" },
-    { "day": "Sunday", "closed": true, "open": "", "close": "" }
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "10:00",
+      "close": "13:00"
+    },
+    {
+      "day": "Sunday",
+      "closed": true
+    }
   ],
   "hoursNote": "Entry is free. Please check our Facebook page for any changes to opening hours.",
-  "closures": [],
+  "closures": [
+    {
+      "from": "2026-12-09",
+      "to": "2026-12-12",
+      "message": "Due to the heat we will be closed Saturday 12/12/2026"
+    }
+  ],
   "socials": [
-    { "platform": "facebook", "url": "https://www.facebook.com/profile.php?id=100057308116285" },
-    { "platform": "instagram", "url": "https://www.instagram.com/rainmothgallery/" }
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/profile.php?id=100057308116285"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/rainmothgallery/"
+    }
   ],
   "portalUrl": "https://portal.rainmoth.org",
   "tripadvisorUrl": "https://www.tripadvisor.com/Attraction_Review-g499736-d7230549-Reviews-Rainmoth_Gallery-Waikerie_South_Australia.html",
-  "accessibility": "Wheelchair-accessible paved entrance.",
-  "web3formsKey": ""
+  "accessibility": "Wheelchair-accessible paved entrance."
 }
