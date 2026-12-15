@@ -3,7 +3,7 @@ title: Enchanted Forests of Folklore & Fairytales
 artists: Kari Cooper
 start: 2026-12-05
 end: 2027-01-31
-image: /images/uploads/Enchanted_Forests_of_Folklore_&_Fairytails-1.png
+image: /images/uploads/Enchanted_Forests_of_Folklore_&_Fairytails-1.webp
 summary: An exhibition by Waikerie artist Kari Cooper, whose whimsical,
   narrative driven work explores folklore, fairytales and the timeless magic of
   visual storytelling.

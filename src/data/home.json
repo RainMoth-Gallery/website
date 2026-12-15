@@ -5,12 +5,12 @@
     {
       "label": "Exhibitions",
       "link": "/whats-on/exhibitions/",
-      "image": "/images/uploads/Exhibitions-1.png"
+      "image": "/images/uploads/Exhibitions-1.webp"
     },
     {
       "label": "Events",
       "link": "/whats-on/events/",
-      "image": "/images/uploads/Events_Cropped.jpg"
+      "image": "/images/uploads/Events_Cropped.webp"
     },
     {
       "label": "Workshops",
@@ -20,27 +20,27 @@
     {
       "label": "Artists",
       "link": "/artists/",
-      "image": "/images/uploads/szilvia-basso-vg1MCGqNwJk-unsplash.jpg"
+      "image": "/images/uploads/szilvia-basso-vg1MCGqNwJk-unsplash.webp"
     },
     {
       "label": "Public Art",
       "link": "/public-art/",
-      "image": "/images/uploads/Public_Art.png"
+      "image": "/images/uploads/Public_Art.webp"
     },
     {
       "label": "Gallery Shop",
       "link": "/gallery-shop/",
-      "image": "/images/uploads/Shop Images/RainMoth_Gallery_2026_Web.jpg"
+      "image": "/images/uploads/Shop Images/RainMoth_Gallery_2026_Web.webp"
     },
     {
       "label": "About Us",
       "link": "/about/",
-      "image": "/images/uploads/Rain_Moth_Front_Small.jpg"
+      "image": "/images/uploads/Rain_Moth_Front_Small.webp"
     },
     {
       "label": "Contact + Visit",
       "link": "/contact-visit/",
-      "image": "/images/uploads/Contact_&_Visit.jpg"
+      "image": "/images/uploads/Contact_&_Visit.webp"
     }
   ]
 }

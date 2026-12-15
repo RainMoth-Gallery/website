@@ -13,7 +13,7 @@ const { src, alt, label = '', colour = '#4f5b32', class: cls = '', ratio, eager 
 const style = ratio ? `aspect-ratio: ${ratio}` : undefined;
 ---
 {src ? (
-  <img src={src} alt={alt} class={`photo ${cls}`} style={style} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img src={src} alt={alt} class={`photo ${cls}`} style={style} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
 ) : (
   <div class={`photo photo--empty ${cls}`} style={`${style ? style + ';' : ''}background:${colour}`} role="img" aria-label={alt}>
     {label && <span>{label}</span>}
