@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Made by scripts/resize-images.mjs on every build
+public/_resized/
+.image-sizes.json

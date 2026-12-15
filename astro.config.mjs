@@ -8,5 +8,7 @@ import settings from './src/data/settings.json' with { type: 'json' };
 export default defineConfig({
   site: settings.siteUrl,
   trailingSlash: 'always',
+  // The stylesheet is small, so it goes straight into each page instead of a separate download.
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap({ filter: (page) => !page.includes('/thanks/') && !page.endsWith('/whats-on/') })],
 });

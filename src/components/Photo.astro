@@ -1,5 +1,9 @@
 ---
 // Shows an uploaded photo, or a coloured placeholder until one is added.
+// When the build has made smaller copies (scripts/resize-images.mjs), the browser
+// picks the size that suits the screen. `sizes` describes how wide the photo shows.
+import { imageCopies } from '../lib/image-sizes';
+
 interface Props {
   src?: string;
   alt: string;
@@ -8,12 +12,28 @@ interface Props {
   class?: string;
   ratio?: string;
   eager?: boolean;
+  sizes?: string;
 }
-const { src, alt, label = '', colour = '#4f5b32', class: cls = '', ratio, eager = false } = Astro.props;
+const { src, alt, label = '', colour = '#4f5b32', class: cls = '', ratio, eager = false, sizes = '(min-width: 1240px) 620px, 100vw' } = Astro.props;
 const style = ratio ? `aspect-ratio: ${ratio}` : undefined;
+
+const copies = src ? imageCopies(src) : undefined;
+const enc = (u: string) => encodeURI(u).replace(/,/g, '%2C');
+const srcset = copies?.map((c) => `${enc(c.url)} ${c.w}w`).join(', ');
+const fallback = copies ? copies.find((c) => c.w >= 800)?.url ?? copies.at(-1)!.url : src;
 ---
 {src ? (
-  <img src={src} alt={alt} class={`photo ${cls}`} style={style} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+  <img
+    src={fallback}
+    srcset={srcset}
+    sizes={srcset ? sizes : undefined}
+    alt={alt}
+    class={`photo ${cls}`}
+    style={style}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
 ) : (
   <div class={`photo photo--empty ${cls}`} style={`${style ? style + ';' : ''}background:${colour}`} role="img" aria-label={alt}>
     {label && <span>{label}</span>}

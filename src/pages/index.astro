@@ -1,4 +1,5 @@
 ---
+import LazyMap from '../components/LazyMap.astro';
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import HoursTable from '../components/HoursTable.astro';
@@ -89,7 +90,7 @@ const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
         {slides.map((slide, i) => (
           <article class={`feature__slide ${i === 0 ? 'is-active' : ''}`} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
             <div class="feature__media">
-              <Photo src={slide.image} alt={slide.title} label="Slide image" colour={tone(i + 1)} eager />
+              <Photo src={slide.image} alt={slide.title} label="Slide image" colour={tone(i + 1)} eager={i === 0} sizes="(min-width: 1050px) 820px, 100vw" />
             </div>
             <div class="feature__panel" style={slide.colour ? `background:${slide.colour}` : undefined}>
               {(slide.kicker || slide.kickerStrong) && <p class="feature__kicker">{slide.kicker}{slide.kickerStrong && <> <strong>{slide.kickerStrong}</strong></>}</p>}
@@ -136,7 +137,7 @@ const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
     <div class="tiles">
       {home.tiles.map((t, i) => (
         <a class="tile" href={t.link}>
-          <Photo src={t.image} alt="" colour={tone(i)} />
+          <Photo src={t.image} alt="" colour={tone(i)} sizes="(min-width: 1240px) 300px, (min-width: 560px) 50vw, 100vw" />
           <span>{t.label}</span>
         </a>
       ))}
@@ -160,7 +161,7 @@ const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
       <p style="margin-top: 18px"><a class="text-link" href="/contact-visit/">Directions, access and contact →</a></p>
     </div>
     <div style="display:flex; flex-direction:column; gap: 16px">
-      <iframe class="map" title={`Map showing ${settings.siteName}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}></iframe>
+      <LazyMap query={mapQuery} title={`Map showing ${settings.siteName}`} />
       <div style="display:flex; align-items:center; gap: 10px; flex-wrap: wrap"><span>Follow us</span><SocialIcons email={false} /></div>
     </div>
   </section>

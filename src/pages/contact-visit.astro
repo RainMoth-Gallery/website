@@ -1,4 +1,5 @@
 ---
+import LazyMap from '../components/LazyMap.astro';
 import Layout from '../layouts/Layout.astro';
 import HoursTable from '../components/HoursTable.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
@@ -37,7 +38,7 @@ const mapQuery = encodeURIComponent(`${settings.siteName}, ${addressLine()}`);
         <p style="margin-top: 8px">We're also a tourist information outlet. Ask our volunteers about the Waikerie art trail and things to do in the Riverland.</p>
       </div>
     </div>
-    <iframe class="map" style="min-height: 480px" title={`Map showing ${settings.siteName}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}></iframe>
+    <LazyMap query={mapQuery} title={`Map showing ${settings.siteName}`} style="min-height: 480px" />
   </section>
 
   <section class="section split" id="enquire">

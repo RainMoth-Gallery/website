@@ -5,13 +5,15 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/resize-images.mjs && astro build",
+    "preview": "astro preview",
+    "resize-images": "node scripts/resize-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource/poppins": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "wrangler": "^4.165.0"

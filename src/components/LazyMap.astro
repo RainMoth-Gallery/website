@@ -1,0 +1,26 @@
+---
+// Google map that only loads once it is about to scroll into view.
+// The map brings about 400 KB of Google code, so most visitors who never
+// scroll down to it no longer download it.
+interface Props { query: string; title: string; style?: string }
+const { query, title, style } = Astro.props;
+const embed = `https://www.google.com/maps?q=${query}&output=embed`;
+const open = `https://www.google.com/maps/search/?api=1&query=${query}`;
+---
+<div class="map-wrap" style={style}>
+  <iframe class="map" title={title} data-src={embed} referrerpolicy="no-referrer-when-downgrade" style={style}></iframe>
+  <noscript><a class="text-link" href={open}>Open in Google Maps</a></noscript>
+</div>
+
+<script>
+  const frames = document.querySelectorAll<HTMLIFrameElement>('iframe.map[data-src]');
+  const load = (f: HTMLIFrameElement) => { if (f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; } };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { load(e.target as HTMLIFrameElement); io.unobserve(e.target); } });
+    }, { rootMargin: '300px 0px' });
+    frames.forEach((f) => io.observe(f));
+  } else {
+    frames.forEach(load);
+  }
+</script>
