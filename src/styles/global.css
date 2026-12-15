@@ -249,7 +249,8 @@ a.card:hover .card__title { color: var(--red); }
 .story__section--wide .story__text { max-width: 760px; }
 .story__text { font-size: 17px; line-height: 1.8; max-width: 760px; }
 .story__text strong { font-weight: 600; }
-.story__text h3 { font-size: clamp(21px, 2.6vw, 26px); font-weight: 600; margin: 1.2em 0 0.6em; }
+.story__text h2, .story__text h3 { font-size: clamp(21px, 2.6vw, 26px); font-weight: 600; margin: 1.2em 0 0.6em; }
+.story__text h4 { font-size: 19px; font-weight: 600; margin: 1.2em 0 0.5em; }
 .story__aside { display: flex; flex-direction: column; gap: 24px; }
 .story__quote { font-size: clamp(20px, 2.4vw, 24px); font-weight: 500; font-style: italic; line-height: 1.4; color: var(--olive); border-left: 4px solid var(--mustard); padding-left: 20px; }
 .story__figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }

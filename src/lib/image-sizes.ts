@@ -18,3 +18,14 @@ export function imageCopies(src: string): ImageCopy[] | undefined {
   try { key = decodeURI(src); } catch { /* keep as written */ }
   return cache![key];
 }
+
+// The srcset text and a sensible fallback src for a photo, or just the original when there are no copies.
+export function responsive(src: string): { src: string; srcset?: string } {
+  const copies = imageCopies(src);
+  if (!copies?.length) return { src };
+  const enc = (u: string) => encodeURI(u).replace(/,/g, '%2C');
+  return {
+    src: copies.find((c) => c.w >= 800)?.url ?? copies.at(-1)!.url,
+    srcset: copies.map((c) => `${enc(c.url)} ${c.w}w`).join(', '),
+  };
+}
