@@ -16,7 +16,7 @@ import { settings, activeClosures, ldJson } from '../lib/site';
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; schema?: object | object[] }
 const { title, description = settings.tagline, image, noindex = false, schema } = Astro.props;
 const extraSchema = ([] as object[]).concat(schema ?? []);
-const fullTitle = title ? `${title} | ${settings.siteName}` : `${settings.siteName} | Waikerie, South Australia`;
+const fullTitle = title ? `${title} | ${settings.siteName}` : `${settings.siteName} | Art Gallery in Waikerie, Riverland SA`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image || '/images/logo.jpg', Astro.site).href;
 const closures = activeClosures();
