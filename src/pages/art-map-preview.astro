@@ -9,7 +9,7 @@ const areas: Record<string, string> = { gallery: 'At the gallery', town: 'Around
 const items = data.items as Array<any>;
 const client = {
   storytowns: data.storytowns, lines: data.lines, areas,
-  items: items.map(({ image, ...i }) => ({ ...i, img: responsive(image).src, thumb: imageCopies(image)?.[0]?.url ?? image })),
+  items: items.map(({ image, ...i }) => ({ ...i, img: image ? responsive(image).src : '', thumb: image ? imageCopies(image)?.[0]?.url ?? image : '' })),
 };
 const chips = [['all', 'All'], ['gallery', 'Gallery'], ['town', 'Around town'], ['walk', 'Silos and cliff walk'], ['bins', 'Orange bins'], ['pocket', 'Pocket Galleries'], ['audio', 'On Storytowns']];
 const artworks = items.filter((i) => i.n);
@@ -76,7 +76,7 @@ const artworks = items.filter((i) => i.n);
     <div class="grid" style="margin-top:20px">
       <div><h3>Local stories</h3><p>Play each artwork's story right here on the map, subject to permission.</p></div>
       <div><h3>Artworks that move</h3><p>Point your phone at an artwork and watch it come to life.</p></div>
-      <div><h3>More to find</h3><p>The rest of the orange bins and Pocket Galleries, plus new art as it goes up.</p></div>
+      <div><h3>More to find</h3><p>The last of the orange bins, plus new art as it goes up.</p></div>
     </div>
   </section>
 
@@ -147,6 +147,7 @@ const artworks = items.filter((i) => i.n);
     .am-mapbox { height: 74vh; height: 74svh; min-height: 440px; }
     .am-card { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: 62%; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
     .am-card__grid { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+    .am-card__grid--plain { grid-template-columns: minmax(0, 1fr); }
     .am-card__img { aspect-ratio: auto; height: 100%; min-height: 150px; }
     .am-card__body { padding: 12px 14px 14px; gap: 4px; font-size: 15px; line-height: 1.5; }
     .am-card__area { padding-right: 40px; }
@@ -181,7 +182,7 @@ const artworks = items.filter((i) => i.n);
     card.hidden = !i;
     if (!i) { draw(); return; }
     const to = `https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lng}&travelmode=walking`;
-    card.innerHTML = `<div class="am-card__grid"><img class="am-card__img" src="${esc(i.img)}" alt="${esc(i.title)}"><div class="am-card__body">
+    card.innerHTML = `<div class="am-card__grid${i.img ? '' : ' am-card__grid--plain'}">${i.img ? `<img class="am-card__img" src="${esc(i.img)}" alt="${esc(i.title)}">` : ''}<div class="am-card__body">
       <span class="am-card__area">${i.n ? `${i.n}. ` : ''}${esc(data.areas[i.area])}</span><h2>${esc(i.title)}</h2>
       ${i.by ? `<span class="am-card__by">${esc(i.by)}</span>` : ''}<p>${esc(i.text)}</p>
       ${i.approx ? '<span class="am-card__approx">Exact spot still to be checked.</span>' : ''}

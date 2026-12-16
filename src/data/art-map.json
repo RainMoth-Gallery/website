@@ -489,11 +489,32 @@
    "title": "Orange bin at the fruit market",
    "by": "",
    "area": "bins",
-   "lat": -34.180985,
-   "lng": 139.98537,
+   "lat": -34.180968,
+   "lng": 139.985462,
    "image": "/images/uploads/art-map/bin-shopfront.jpg",
    "text": "Parked in front of the painted shopfront.",
-   "approx": true,
+   "audio": true
+  },
+  {
+   "id": "bin-fishing",
+   "title": "Orange bin near the fishing mural",
+   "by": "",
+   "area": "bins",
+   "lat": -34.179177,
+   "lng": 139.985694,
+   "image": "/images/uploads/art-map/bin-fishing.jpg",
+   "text": "By the road crossing.",
+   "audio": true
+  },
+  {
+   "id": "bin-op-shop",
+   "title": "Orange bin at the op shop",
+   "by": "",
+   "area": "bins",
+   "lat": -34.179232,
+   "lng": 139.984517,
+   "image": "/images/uploads/art-map/bin-op-shop.jpg",
+   "text": "Outside the op shop.",
    "audio": true
   },
   {
@@ -501,11 +522,10 @@
    "title": "Orange bin by the moth panels",
    "by": "",
    "area": "bins",
-   "lat": -34.17645,
-   "lng": 139.9843,
+   "lat": -34.176425,
+   "lng": 139.984206,
    "image": "/images/uploads/art-map/bin-wei-kari.jpg",
    "text": "Near the wei kari moth panels.",
-   "approx": true,
    "audio": true
   },
   {
@@ -517,7 +537,6 @@
    "lng": 139.985735,
    "image": "/images/uploads/art-map/bin-river.jpg",
    "text": "Beside the Waikerie picture frame.",
-   "approx": true,
    "audio": true
   },
   {
@@ -529,7 +548,6 @@
    "lng": 139.99111,
    "image": "/images/uploads/art-map/bin-donation.jpg",
    "text": "By the Rotary donation box.",
-   "approx": true,
    "audio": true
   },
   {
@@ -548,22 +566,58 @@
    "title": "Pocket Gallery by the fruit market",
    "by": "Council program",
    "area": "pocket",
-   "lat": -34.18089,
-   "lng": 139.98535,
+   "lat": -34.181034,
+   "lng": 139.985428,
    "image": "/images/uploads/art-map/pocket-2.jpg",
-   "text": "A tiny gallery on a post. The display changes, so come back and look again.",
-   "approx": true
+   "text": "A tiny gallery on a post. The display changes, so come back and look again."
+  },
+  {
+   "id": "pocket-roundabout",
+   "title": "Pocket Gallery near the roundabout",
+   "by": "Council program",
+   "area": "pocket",
+   "lat": -34.179089,
+   "lng": 139.985733,
+   "image": "/images/uploads/art-map/pocket-1.jpg",
+   "text": "A tiny gallery on a post. The display changes, so come back and look again."
+  },
+  {
+   "id": "pocket-opposite",
+   "title": "Pocket Gallery across from Rain Moth",
+   "by": "Council program",
+   "area": "pocket",
+   "lat": -34.178509,
+   "lng": 139.98542,
+   "image": "/images/uploads/art-map/pocket-3.jpg",
+   "text": "A tiny gallery on a post. The display changes, so come back and look again."
+  },
+  {
+   "id": "pocket-5",
+   "title": "Pocket Gallery 5",
+   "by": "Council program",
+   "area": "pocket",
+   "lat": -34.181742,
+   "lng": 139.986521,
+   "text": "A tiny gallery on a post. The display changes, so come back and look again. Photo to come."
+  },
+  {
+   "id": "pocket-6",
+   "title": "Pocket Gallery 6",
+   "by": "Council program",
+   "area": "pocket",
+   "lat": -34.18179,
+   "lng": 139.986503,
+   "text": "A tiny gallery on a post. The display changes, so come back and look again. Photo to come."
   },
   {
    "id": "pocket-gallery",
    "title": "Pocket Gallery at Rain Moth",
    "by": "Council program",
    "area": "pocket",
-   "lat": -34.17833,
-   "lng": 139.98552,
+   "lat": -34.178298,
+   "lng": 139.985592,
    "image": "/images/uploads/art-map/pocket-4.jpg",
-   "text": "A tiny gallery on a post. The display changes, so come back and look again.",
-   "approx": true
+   "text": "A tiny gallery on a post. The display changes, so come back and look again."
   }
  ]
 }
