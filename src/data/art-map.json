@@ -1,0 +1,569 @@
+{
+ "storytowns": "https://storytowns.com/tours/waikerie-art-town-tour.html",
+ "lines": [
+  [
+   [
+    139.985598,
+    -34.178417
+   ],
+   [
+    139.985803,
+    -34.178362
+   ],
+   [
+    139.985905,
+    -34.178183
+   ],
+   [
+    139.986253,
+    -34.177978
+   ],
+   [
+    139.986897,
+    -34.177849
+   ],
+   [
+    139.987101,
+    -34.177627
+   ],
+   [
+    139.987431,
+    -34.17764
+   ],
+   [
+    139.987375,
+    -34.177348
+   ],
+   [
+    139.987444,
+    -34.17722
+   ],
+   [
+    139.987482,
+    -34.177419
+   ],
+   [
+    139.987691,
+    -34.177275
+   ]
+  ],
+  [
+   [
+    139.996296,
+    -34.184646
+   ],
+   [
+    139.996037,
+    -34.184508
+   ],
+   [
+    139.995746,
+    -34.184472
+   ],
+   [
+    139.992629,
+    -34.182512
+   ],
+   [
+    139.992275,
+    -34.181674
+   ],
+   [
+    139.992012,
+    -34.181532
+   ],
+   [
+    139.991807,
+    -34.181256
+   ],
+   [
+    139.990942,
+    -34.180727
+   ],
+   [
+    139.990768,
+    -34.180508
+   ],
+   [
+    139.990357,
+    -34.180535
+   ],
+   [
+    139.990087,
+    -34.180264
+   ],
+   [
+    139.989553,
+    -34.17991
+   ],
+   [
+    139.989655,
+    -34.179642
+   ],
+   [
+    139.988915,
+    -34.179155
+   ],
+   [
+    139.988505,
+    -34.178849
+   ],
+   [
+    139.988573,
+    -34.178716
+   ],
+   [
+    139.987739,
+    -34.177256
+   ],
+   [
+    139.987533,
+    -34.177213
+   ],
+   [
+    139.987595,
+    -34.177137
+   ],
+   [
+    139.98747,
+    -34.176865
+   ],
+   [
+    139.987556,
+    -34.176765
+   ],
+   [
+    139.987004,
+    -34.176277
+   ],
+   [
+    139.986888,
+    -34.176292
+   ],
+   [
+    139.986674,
+    -34.176099
+   ],
+   [
+    139.9862,
+    -34.176044
+   ],
+   [
+    139.985953,
+    -34.17592
+   ],
+   [
+    139.98605,
+    -34.175742
+   ],
+   [
+    139.985909,
+    -34.175615
+   ],
+   [
+    139.982864,
+    -34.173158
+   ]
+  ]
+ ],
+ "items": [
+  {
+   "id": "wing",
+   "title": "Rain Moth Wing Fountain",
+   "by": "Dimitri Nickas, 2005",
+   "area": "gallery",
+   "lat": -34.178307,
+   "lng": 139.985649,
+   "image": "/images/uploads/Out door art/Wing_sculpture_WEB.jpg",
+   "text": "A tall steel wing in the gallery garden, funded by Waikerie's Italian community.",
+   "n": 1
+  },
+  {
+   "id": "garden",
+   "title": "Nature's Corridor garden",
+   "by": "Michael Black, Anthony Leske, Alan Key and Julie Shaw",
+   "area": "gallery",
+   "lat": -34.178233,
+   "lng": 139.985684,
+   "image": "/images/uploads/Out door art/Public-Art_RainMoth_Natures_corridor-garden_WEB.jpg",
+   "text": "Stone, metal and mosaics beside a painted river.",
+   "approx": true,
+   "n": 2
+  },
+  {
+   "id": "wave-seat",
+   "title": "Mosaic wave seat",
+   "by": "Local students and community groups, 1999",
+   "area": "gallery",
+   "lat": -34.178178,
+   "lng": 139.985518,
+   "image": "/images/uploads/Out door art/Public-Art-Rainmoth-mosaic_Wave-seat_WEB-1.jpg",
+   "text": "Take a seat and read the words set into the wave.",
+   "approx": true,
+   "n": 3
+  },
+  {
+   "id": "fauna",
+   "title": "Fauna mosaics",
+   "by": "Waikerie Primary School students",
+   "area": "gallery",
+   "lat": -34.178177,
+   "lng": 139.985599,
+   "image": "/images/uploads/Public-Art-Rainmoth_fauna-mosaics_WEB.jpg",
+   "text": "River animals in mosaic, framed in metal.",
+   "approx": true,
+   "n": 4
+  },
+  {
+   "id": "mosaic-moths",
+   "title": "Mosaic rain moths",
+   "by": "Waikerie High School students",
+   "area": "gallery",
+   "lat": -34.1782,
+   "lng": 139.985564,
+   "image": "/images/uploads/Out door art/Public_Art_RainMoth_Mosaic_RainMoths_WEB.jpg",
+   "text": "Bright moths resting on the gallery walls.",
+   "approx": true,
+   "n": 5
+  },
+  {
+   "id": "steamers",
+   "title": "Paddle steamer mural",
+   "by": "Susan Skujins",
+   "area": "town",
+   "lat": -34.177993,
+   "lng": 139.985694,
+   "image": "/images/uploads/art-map/paddle-steamers.jpg",
+   "text": "PS Waikerie and PS Etona on the river, behind the gallery.",
+   "n": 6
+  },
+  {
+   "id": "cod",
+   "title": "Murray Cod",
+   "by": "Jimmy Dvate, 2021",
+   "area": "town",
+   "lat": -34.17753,
+   "lng": 139.985152,
+   "image": "/images/uploads/art-map/murray-cod.jpg",
+   "text": "The largest freshwater fish in Australia, on the corner of Peake Terrace and Rowe Street.",
+   "audio": true,
+   "n": 7
+  },
+  {
+   "id": "wei-kari",
+   "title": "Wei kari moth panels",
+   "by": "Artist to be confirmed",
+   "area": "town",
+   "lat": -34.176384,
+   "lng": 139.984197,
+   "image": "/images/uploads/art-map/wei-kari.jpg",
+   "text": "Five steel panels with rain moths cut through them. Wei kari is the name that gave the town its own.",
+   "n": 8
+  },
+  {
+   "id": "pelicans",
+   "title": "Pelicans on posts",
+   "by": "Artist to be confirmed",
+   "area": "town",
+   "lat": -34.175694,
+   "lng": 139.984843,
+   "image": "/images/uploads/art-map/pelicans-posts.jpg",
+   "text": "Two steel pelicans watch over the entrance to Waikerie Water and Nature Play.",
+   "n": 9
+  },
+  {
+   "id": "frame",
+   "title": "Waikerie picture frame",
+   "by": "Artist to be confirmed",
+   "area": "town",
+   "lat": -34.175446,
+   "lng": 139.985661,
+   "image": "/images/uploads/art-map/frame.jpg",
+   "text": "Stand inside for a photo with the river behind you. Look for the moth on the corner.",
+   "n": 10
+  },
+  {
+   "id": "jetty",
+   "title": "Old jetty",
+   "by": "Garry Duncan",
+   "area": "town",
+   "lat": -34.178681,
+   "lng": 139.98626,
+   "image": "/images/uploads/art-map/old-jetty.jpg",
+   "text": "Barrels, birds and a loaded jetty in front of Woolworths.",
+   "n": 11
+  },
+  {
+   "id": "gateway",
+   "title": "Waikerie, Gateway to the Upper Murray",
+   "by": "Jarrod Loxton, 2023",
+   "area": "town",
+   "lat": -34.179108,
+   "lng": 139.98663,
+   "image": "/images/uploads/art-map/gateway.jpg",
+   "text": "Local faces, birds and an old fire truck cover the whole wall.",
+   "n": 12
+  },
+  {
+   "id": "rosella",
+   "title": "The Yellow Rosella",
+   "by": "Jacqui Mason",
+   "area": "town",
+   "lat": -34.179341,
+   "lng": 139.986276,
+   "image": "/images/uploads/art-map/yellow-rosella.jpg",
+   "text": "Stand between the wings and take a photo.",
+   "audio": true,
+   "n": 13
+  },
+  {
+   "id": "fishing",
+   "title": "Boy fishing",
+   "by": "Jarrod Loxton, 2026",
+   "area": "town",
+   "lat": -34.179593,
+   "lng": 139.985668,
+   "image": "/images/uploads/art-map/boy-fishing.jpg",
+   "text": "Scan the code on the wall to play a video of the mural.",
+   "n": 14
+  },
+  {
+   "id": "rain-moth",
+   "title": "Lifecycle of the Rain (Waikerie) Moth",
+   "by": "Jimmy Dvate, 2021",
+   "area": "town",
+   "lat": -34.179863,
+   "lng": 139.985323,
+   "image": "/images/uploads/art-map/rain-moth.jpg",
+   "text": "From grub to moth, the story runs the length of the Foodland wall.",
+   "audio": true,
+   "n": 15
+  },
+  {
+   "id": "sheep",
+   "title": "Sheep mural",
+   "by": "Jarrod Loxton, 2026",
+   "area": "town",
+   "lat": -34.180019,
+   "lng": 139.985104,
+   "image": "/images/uploads/art-map/sheep.jpg",
+   "text": "He will leave the 99 to find the one.",
+   "n": 16
+  },
+  {
+   "id": "birds",
+   "title": "Birds mural",
+   "by": "Jarrod Loxton, 2025",
+   "area": "town",
+   "lat": -34.180704,
+   "lng": 139.985417,
+   "image": "/images/uploads/art-map/birds.jpg",
+   "text": "River Murray birds against a wild sunset.",
+   "n": 17
+  },
+  {
+   "id": "fruit-market",
+   "title": "Waikerie Co fruit market",
+   "by": "Artist to be confirmed",
+   "area": "town",
+   "lat": -34.18095,
+   "lng": 139.985429,
+   "image": "/images/uploads/art-map/waikerie-co.jpg",
+   "text": "Look twice. The shopfront is painted on.",
+   "n": 18
+  },
+  {
+   "id": "kookaburra",
+   "title": "Kookaburra mural",
+   "by": "Jarrod Loxton",
+   "area": "walk",
+   "lat": -34.178844,
+   "lng": 139.988606,
+   "image": "/images/uploads/art-map/kookaburra.jpg",
+   "text": "Kookaburras painted around an old concrete water pipe.",
+   "n": 19
+  },
+  {
+   "id": "child-dog",
+   "title": "Child and dog",
+   "by": "Artist to be confirmed",
+   "area": "walk",
+   "lat": -34.179179,
+   "lng": 139.988885,
+   "image": "/images/uploads/art-map/child-dog.jpg",
+   "text": "Two small figures in welded steel, just off the path.",
+   "n": 20
+  },
+  {
+   "id": "pelican-shelter",
+   "title": "Pelican on the shelter",
+   "by": "Artist to be confirmed",
+   "area": "walk",
+   "lat": -34.181428,
+   "lng": 139.991434,
+   "image": "/images/uploads/art-map/pelican-shelter.jpg",
+   "text": "Look up. A steel pelican has the best view of the river.",
+   "n": 21
+  },
+  {
+   "id": "murray",
+   "title": "Murray and the selfie seat",
+   "by": "Artist to be confirmed",
+   "area": "walk",
+   "lat": -34.181546,
+   "lng": 139.991434,
+   "image": "/images/uploads/art-map/murray-seat.jpg",
+   "text": "Sit down beside Murray and his birds.",
+   "n": 22
+  },
+  {
+   "id": "donation-bird",
+   "title": "Steel bird",
+   "by": "Artist to be confirmed",
+   "area": "walk",
+   "lat": -34.181649,
+   "lng": 139.991051,
+   "image": "/images/uploads/art-map/donation-bird.jpg",
+   "text": "Perched on the Rotary donation box.",
+   "n": 23
+  },
+  {
+   "id": "walk-sign",
+   "title": "Cliff Top Walk sign",
+   "by": "Rotary Club of Waikerie",
+   "area": "walk",
+   "lat": -34.181719,
+   "lng": 139.991033,
+   "image": "/images/uploads/art-map/walk-sign.jpg",
+   "text": "A steel pelican frames the view of the silos.",
+   "n": 24
+  },
+  {
+   "id": "silos",
+   "title": "Waikerie Silo Art",
+   "by": "Jimmy Dvate and Garry Duncan",
+   "area": "walk",
+   "lat": -34.182348,
+   "lng": 139.990818,
+   "image": "/images/uploads/art-map/silos.jpg",
+   "text": "Painted on both sides, so walk all the way around.",
+   "audio": true,
+   "n": 25
+  },
+  {
+   "id": "woman",
+   "title": "Woman pointing",
+   "by": "Artist to be confirmed",
+   "area": "walk",
+   "lat": -34.182415,
+   "lng": 139.992618,
+   "image": "/images/uploads/art-map/woman-pointing.jpg",
+   "text": "She points the way along the cliff top.",
+   "n": 26
+  },
+  {
+   "id": "pelican-path",
+   "title": "Pelican on the path",
+   "by": "Artist to be confirmed",
+   "area": "walk",
+   "lat": -34.182472,
+   "lng": 139.992586,
+   "image": "/images/uploads/art-map/pelican-path.jpg",
+   "text": "A welded steel pelican at ground level.",
+   "n": 27
+  },
+  {
+   "id": "bin-gallery",
+   "title": "Orange bin at the gallery",
+   "by": "",
+   "area": "bins",
+   "lat": -34.17839,
+   "lng": 139.98556,
+   "image": "/images/uploads/art-map/bin-gallery.jpg",
+   "text": "One of the orange bins around town.",
+   "approx": true,
+   "audio": true
+  },
+  {
+   "id": "bin-shopfront",
+   "title": "Orange bin at the fruit market",
+   "by": "",
+   "area": "bins",
+   "lat": -34.180985,
+   "lng": 139.98537,
+   "image": "/images/uploads/art-map/bin-shopfront.jpg",
+   "text": "Parked in front of the painted shopfront.",
+   "approx": true,
+   "audio": true
+  },
+  {
+   "id": "bin-wei-kari",
+   "title": "Orange bin by the moth panels",
+   "by": "",
+   "area": "bins",
+   "lat": -34.17645,
+   "lng": 139.9843,
+   "image": "/images/uploads/art-map/bin-wei-kari.jpg",
+   "text": "Near the wei kari moth panels.",
+   "approx": true,
+   "audio": true
+  },
+  {
+   "id": "bin-river",
+   "title": "Orange bin at the riverfront",
+   "by": "",
+   "area": "bins",
+   "lat": -34.17545,
+   "lng": 139.985735,
+   "image": "/images/uploads/art-map/bin-river.jpg",
+   "text": "Beside the Waikerie picture frame.",
+   "approx": true,
+   "audio": true
+  },
+  {
+   "id": "bin-walk",
+   "title": "Orange bin on the Cliff Top Walk",
+   "by": "",
+   "area": "bins",
+   "lat": -34.18168,
+   "lng": 139.99111,
+   "image": "/images/uploads/art-map/bin-donation.jpg",
+   "text": "By the Rotary donation box.",
+   "approx": true,
+   "audio": true
+  },
+  {
+   "id": "bin-nippys",
+   "title": "Orange bins at Nippy's",
+   "by": "",
+   "area": "bins",
+   "lat": -34.182045,
+   "lng": 139.989958,
+   "image": "/images/uploads/art-map/bin-nippys.jpg",
+   "text": "Two bins, one each side of the door.",
+   "audio": true
+  },
+  {
+   "id": "pocket-market",
+   "title": "Pocket Gallery by the fruit market",
+   "by": "Council program",
+   "area": "pocket",
+   "lat": -34.18089,
+   "lng": 139.98535,
+   "image": "/images/uploads/art-map/pocket-2.jpg",
+   "text": "A tiny gallery on a post. The display changes, so come back and look again.",
+   "approx": true
+  },
+  {
+   "id": "pocket-gallery",
+   "title": "Pocket Gallery at Rain Moth",
+   "by": "Council program",
+   "area": "pocket",
+   "lat": -34.17833,
+   "lng": 139.98552,
+   "image": "/images/uploads/art-map/pocket-4.jpg",
+   "text": "A tiny gallery on a post. The display changes, so come back and look again.",
+   "approx": true
+  }
+ ]
+}

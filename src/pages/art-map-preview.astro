@@ -1,0 +1,357 @@
+---
+// Concept preview of the Waikerie art map. Hidden: noindex, not in the menu, not in the sitemap.
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import data from '../data/art-map.json';
+import { responsive, imageCopies } from '../lib/image-sizes';
+
+const areas: Record<string, string> = { gallery: 'At the gallery', town: 'Around town', walk: 'Silos and cliff walk', bins: 'Orange bins', pocket: 'Pocket Galleries' };
+const items = data.items as Array<any>;
+const client = {
+  storytowns: data.storytowns, lines: data.lines, areas,
+  items: items.map(({ image, ...i }) => ({ ...i, img: responsive(image).src, thumb: imageCopies(image)?.[0]?.url ?? image })),
+};
+const chips = [['all', 'All'], ['gallery', 'Gallery'], ['town', 'Around town'], ['walk', 'Silos and cliff walk'], ['bins', 'Orange bins'], ['pocket', 'Pocket Galleries'], ['audio', 'On Storytowns']];
+const artworks = items.filter((i) => i.n);
+---
+<Layout title="Waikerie Art Map, concept preview" description="Concept preview of an interactive map of public art in Waikerie." image="/images/uploads/art-map/murray-cod.jpg" noindex>
+  <p class="am-note"><strong>Concept preview.</strong> For discussion only. Some spots, names and photos are still being checked.</p>
+  <section class="am-intro">
+    <h1>The Waikerie art map</h1>
+    <p class="lead">Murals, mosaics, sculpture and painted silos, all within a walk of the gallery. Tap a number to see what is there.</p>
+  </section>
+
+  <div class="am-chips" role="group" aria-label="Choose what to show">
+    {chips.map(([k, t]) => (
+      <button type="button" class="am-chip" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>
+        {k === 'bins' && <svg viewBox="0 0 40 40" width="20" height="20" aria-hidden="true"><use href="#am-orange" /></svg>}{t}
+      </button>
+    ))}
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="am-orange" viewBox="0 0 40 40"><circle cx="20" cy="23" r="15" fill="#f47a1c" stroke="#fff" stroke-width="2.5" /><path d="M20 10Q24 2 33 4Q30 12 20 10Z" fill="#3f7a3a" stroke="#fff" stroke-width="1.5" /></symbol>
+    <symbol id="am-box" viewBox="0 0 40 40"><path d="M18 24h4v15h-4z" fill="#222" /><path d="M5 9L20 3l15 6v17H5z" fill="#4a2a86" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" /><path d="M11 12h18v10H11z" fill="#fff" /></symbol>
+  </svg>
+
+  <div class="am-stage" id="am-stage">
+    <div class="am-mapbox">
+      <div id="am-map" aria-label="Map of public art in Waikerie"></div>
+      <p class="am-fallback" id="am-fallback" hidden>The map could not load. Check your internet connection, or use the list below.</p>
+      <div class="am-tools">
+        <button type="button" id="am-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+        <button type="button" id="am-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg></button>
+        <button type="button" id="am-fit" aria-label="Show everything"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></button>
+      </div>
+      <div class="am-here">
+        <button type="button" id="am-locate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg><span>Show where I am</span></button>
+        <button type="button" id="am-near" hidden></button>
+        <p id="am-msg" role="status" hidden></p>
+      </div>
+    </div>
+    <aside class="am-card" id="am-card" aria-live="polite" hidden></aside>
+  </div>
+
+  <ul class="am-key">
+    <li><i style="background:#8f2f22"></i>Gallery</li><li><i style="background:#4f5b32"></i>Around town</li><li><i style="background:#1d5f86"></i>Silos and cliff walk</li>
+    <li><svg viewBox="0 0 40 40" width="20" height="20" aria-hidden="true"><use href="#am-orange" /></svg>Orange bin</li><li><svg viewBox="0 0 40 40" width="20" height="20" aria-hidden="true"><use href="#am-box" /></svg>Pocket Gallery</li>
+    <li><i class="am-key__line"></i>Walking path</li><li><i class="am-key__group"></i>Several close together, tap to zoom in</li>
+  </ul>
+
+  <section class="section" aria-labelledby="am-list-h">
+    <h2 id="am-list-h">Every artwork</h2>
+    <div class="grid grid--small am-list">
+      {artworks.map((i) => (
+        <a class="card" href={`#${i.id}`} data-item={i.id}>
+          <div class="card__media"><Photo src={i.image} alt="" sizes="(min-width: 700px) 300px, 100vw" /></div>
+          <span class="am-list__t"><b class={`am-n am-n--${i.area}`}>{i.n}</b><span class="card__title" style="font-size:18px">{i.title}</span></span>
+          <span class="card__sub">{i.by}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="am-next-h">
+    <h2 id="am-next-h">What could come next</h2>
+    <div class="grid" style="margin-top:20px">
+      <div><h3>Local stories</h3><p>Play each artwork's story right here on the map, subject to permission.</p></div>
+      <div><h3>Artworks that move</h3><p>Point your phone at an artwork and watch it come to life.</p></div>
+      <div><h3>More to find</h3><p>The rest of the orange bins and Pocket Galleries, plus new art as it goes up.</p></div>
+    </div>
+  </section>
+
+  <script type="application/json" id="am-data" set:html={JSON.stringify(client).replace(/</g, '\\u003c')} />
+</Layout>
+
+<style is:global>
+  .am-note { background: var(--mustard); padding: 10px 18px; border-radius: 8px; font-weight: 400; font-size: 15px; }
+  .am-note strong { font-weight: 600; }
+  .am-intro { padding-block: 24px 18px; }
+  .am-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .am-chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: 500 15px var(--font); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .am-chip[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .am-stage { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 20px; }
+  .am-mapbox { position: relative; height: min(720px, 82vh); border-radius: var(--radius); overflow: hidden; border: 1px solid #d8cfb6; background: var(--cream); }
+  #am-map { position: absolute; inset: 0; }
+  #am-map .maplibregl-ctrl-attrib { font: 11px var(--font); }
+  .am-fallback { position: absolute; left: 20px; right: 80px; top: 20px; background: #fff; padding: 14px 18px; border-radius: 8px; z-index: 4; }
+  .am-tools { position: absolute; right: 12px; top: 12px; z-index: 3; display: flex; flex-direction: column; gap: 1px; background: #cfc8b4; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .am-tools button { width: 48px; height: 48px; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .am-tools svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .am-here { position: absolute; left: 12px; right: 72px; top: 12px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+  .am-here > * { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .am-here [hidden] { display: none; }
+  #am-locate, #am-near { min-height: 48px; border: 0; border-radius: 24px; padding: 8px 18px; font: 500 15px/1.3 var(--font); cursor: pointer; text-align: left; }
+  #am-locate { background: #fff; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  #am-locate svg { width: 22px; height: 22px; fill: none; stroke: currentColor; color: #1a73e8; stroke-width: 2; stroke-linecap: round; }
+  #am-near { background: var(--ink); color: #fff; }
+  #am-msg { background: #fff; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 300px; }
+
+  .am-pin { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; color: #fff; font: 600 15px/1 var(--font); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .am-pin::after { content: ''; position: absolute; inset: -6px; }
+  .am-pin--icon { background: none !important; border: 0; box-shadow: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  .am-pin--icon svg { width: 36px; height: 36px; }
+  .am-pin.is-on { outline: 4px solid var(--mustard); z-index: 5; }
+  .am-group { width: auto; min-width: 42px; height: 42px; border-radius: 21px; padding: 0 12px; gap: 6px; background: #fff; color: var(--ink); border-color: var(--ink); white-space: nowrap; box-shadow: 4px 3px 0 -1px #fff, 4px 3px 0 1px var(--ink), 0 3px 8px rgba(0,0,0,.35); }
+  .am-pin.am-group.am-n--gallery { background: #8f2f22; color: #fff; border-color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .am-n, .am-pin, .am-key i { --c: var(--ink); }
+  .am-n--gallery { --c: #8f2f22; } .am-n--town { --c: #4f5b32; } .am-n--walk { --c: #1d5f86; }
+  .am-pin.am-n--gallery, .am-pin.am-n--town, .am-pin.am-n--walk { background: var(--c); }
+  .am-me { width: 22px; height: 22px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 14px rgba(26,115,232,.2), 0 1px 5px rgba(0,0,0,.45); pointer-events: none; }
+
+  .am-card { background: var(--cream); border-radius: var(--radius); overflow: hidden auto; max-height: min(720px, 82vh); position: relative; }
+  .am-card[hidden] { display: none; }
+  .am-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .am-card__body { padding: 18px 22px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .am-card__area { font-size: 14px; font-weight: 500; color: var(--red); }
+  .am-card h2 { font-size: 24px; font-weight: 600; }
+  .am-card__by { font-weight: 400; }
+  .am-card__approx { font-size: 14px; color: #444; }
+  .am-card__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .am-card__x { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+  .am-card__x svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+  .am-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
+  .am-key li { display: inline-flex; align-items: center; gap: 8px; }
+  .am-key i { width: 14px; height: 14px; border-radius: 50%; }
+  .am-key .am-key__line { width: 26px; height: 0; border-radius: 0; border-top: 3px dotted #8f2f22; }
+  .am-key .am-key__group { background: #fff; border: 2px solid var(--ink); width: 16px; height: 16px; box-shadow: 2px 2px 0 -0.5px #fff, 2px 2px 0 1px var(--ink); margin-right: 3px; }
+  .am-list { margin-top: 24px; }
+  .am-list__t { display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; }
+  .am-n { flex: none; min-width: 26px; height: 26px; border-radius: 13px; background: var(--c); color: #fff; font: 600 13px/26px var(--font); text-align: center; }
+
+  @media (max-width: 900px) {
+    .am-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * clamp(18px, 4vw, 32px)); padding: 4px clamp(18px, 4vw, 32px); scrollbar-width: none; }
+    .am-chip { flex: none; }
+    .am-stage { display: block; position: relative; }
+    .am-mapbox { height: 74vh; height: 74svh; min-height: 440px; }
+    .am-card { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: 62%; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+    .am-card__grid { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+    .am-card__img { aspect-ratio: auto; height: 100%; min-height: 150px; }
+    .am-card__body { padding: 12px 14px 14px; gap: 4px; font-size: 15px; line-height: 1.5; }
+    .am-card__area { padding-right: 40px; }
+    .am-card h2 { font-size: 18px; padding-right: 36px; }
+    .am-card__row { margin-top: 6px; gap: 8px; }
+    .am-card .btn { min-height: 44px; padding: 0 16px; }
+    .am-card__x { display: flex; right: 6px; top: 6px; }
+  }
+</style>
+
+<script>
+  import { Map as GlMap, Marker, LngLatBounds, setWorkerUrl } from 'maplibre-gl';
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  type Item = { id: string; n?: number; title: string; by: string; area: string; lat: number; lng: number; text: string; img: string; thumb: string; approx?: boolean; audio?: boolean };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const data = JSON.parse($('am-data').textContent!) as { storytowns: string; lines: [number, number][][]; areas: Record<string, string>; items: Item[] };
+  const phone = matchMedia('(max-width: 900px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const card = $('am-card');
+  let filter = 'all';
+  let selected: Item | undefined;
+  let map: GlMap | undefined;
+  let markers: Marker[] = [];
+
+  const shown = () => data.items.filter((i) => filter === 'all' || (filter === 'audio' ? i.audio : i.area === filter));
+
+  function showCard(i?: Item) {
+    selected = i;
+    card.hidden = !i;
+    if (!i) { draw(); return; }
+    const to = `https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lng}&travelmode=walking`;
+    card.innerHTML = `<div class="am-card__grid"><img class="am-card__img" src="${esc(i.img)}" alt="${esc(i.title)}"><div class="am-card__body">
+      <span class="am-card__area">${i.n ? `${i.n}. ` : ''}${esc(data.areas[i.area])}</span><h2>${esc(i.title)}</h2>
+      ${i.by ? `<span class="am-card__by">${esc(i.by)}</span>` : ''}<p>${esc(i.text)}</p>
+      ${i.approx ? '<span class="am-card__approx">Exact spot still to be checked.</span>' : ''}
+      <div class="am-card__row"><a class="btn btn--solid" href="${to}" target="_blank" rel="noopener">Get directions</a>${i.audio ? `<a class="btn" href="${data.storytowns}" target="_blank" rel="noopener">Hear it on Storytowns</a>` : ''}</div>
+      </div></div><button type="button" class="am-card__x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>`;
+    card.scrollTop = 0;
+    card.querySelector('.am-card__x')!.addEventListener('click', () => showCard());
+    draw();
+  }
+
+  // Space kept clear around the pins when zooming to fit: the buttons, and on phones the card.
+  const pad = () => phone.matches
+    ? { top: 80, left: 34, right: 70, bottom: selected ? 250 : 40 }
+    : { top: 90, left: 60, right: 90, bottom: 60 };
+
+  function fit(list: Item[], max = 19.3) {
+    if (!map || !list.length) return;
+    const b = new LngLatBounds();
+    list.forEach((i) => b.extend([i.lng, i.lat]));
+    map.fitBounds(b, { padding: pad(), maxZoom: max, duration: calm ? 0 : 900 });
+  }
+
+  function pick(i: Item, move = false) {
+    showCard(i);
+    if (!map) return;
+    const p = map.project([i.lng, i.lat]);
+    const box = map.getContainer();
+    const hidden = p.x < 30 || p.x > box.clientWidth - 70 || p.y < 70 || p.y > box.clientHeight - (phone.matches ? 260 : 40);
+    if (move || hidden) map.easeTo({ center: [i.lng, i.lat], zoom: move ? Math.max(map.getZoom(), 18.4) : map.getZoom(), offset: phone.matches ? [0, -90] : [0, 0], duration: calm ? 0 : 900 });
+  }
+
+  // Pins that would overlap at this zoom are shown as one group. Tap it to zoom in.
+  function draw() {
+    if (!map) return;
+    markers.forEach((m) => m.remove());
+    markers = [];
+    const groups: { x: number; y: number; items: Item[] }[] = [];
+    for (const i of shown()) {
+      const p = map.project([i.lng, i.lat]);
+      const g = groups.find((o) => Math.hypot(o.x - p.x, o.y - p.y) < 40);
+      if (g) { g.items.push(i); const k = g.items.length; g.x += (p.x - g.x) / k; g.y += (p.y - g.y) / k; }
+      else groups.push({ x: p.x, y: p.y, items: [i] });
+    }
+    const top = map.getZoom() > 19.9;
+    for (const g of groups) {
+      const single = g.items.length === 1 || top;
+      for (const i of single ? g.items : [g.items[0]]) {
+        const el = document.createElement('button');
+        el.type = 'button';
+        if (single) {
+          el.className = `am-pin am-n--${i.area}${i.n ? '' : ' am-pin--icon'}${selected === i ? ' is-on' : ''}`;
+          el.innerHTML = i.n ? String(i.n) : `<svg aria-hidden="true"><use href="#${i.area === 'bins' ? 'am-orange' : 'am-box'}"/></svg>`;
+          el.setAttribute('aria-label', i.title);
+          el.addEventListener('click', () => pick(i));
+        } else {
+          const gallery = g.items.some((x) => x.area === 'gallery') && g.items.filter((x) => x.area === 'gallery').length >= g.items.length / 2;
+          el.className = `am-pin am-group${gallery ? ' am-n--gallery' : ''}${selected && g.items.includes(selected) ? ' is-on' : ''}`;
+          el.textContent = gallery ? (g.items.every((x) => x.area === 'gallery') ? `${g.items.length} at the gallery` : `Gallery area: ${g.items.length}`) : String(g.items.length);
+          el.setAttribute('aria-label', `${g.items.length} artworks close together. Zoom in.`);
+          el.addEventListener('click', () => fit(g.items, 20));
+        }
+        const at: [number, number] = single ? [i.lng, i.lat] : [g.items.reduce((s, x) => s + x.lng, 0) / g.items.length, g.items.reduce((s, x) => s + x.lat, 0) / g.items.length];
+        markers.push(new Marker({ element: el }).setLngLat(at).addTo(map));
+      }
+    }
+  }
+
+  function setFilter(k: string) {
+    filter = k;
+    document.querySelectorAll<HTMLElement>('.am-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === k)));
+    const list = shown();
+    if (phone.matches) showCard();
+    else if (!selected || !list.includes(selected)) showCard(list[0]);
+    else draw();
+    fit(list);
+    if (me) near();
+  }
+
+  // Show where I am. The position stays on the phone and is never sent or saved.
+  let me: { lat: number; lng: number } | undefined;
+  let watch: number | undefined;
+  let dot: Marker | undefined;
+  const say = (t = '') => { const m = $('am-msg'); m.textContent = t; m.hidden = !t; };
+  const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => Math.hypot((a.lng - b.lng) * 92100, (a.lat - b.lat) * 110900);
+  function near() {
+    const b = $<HTMLButtonElement>('am-near');
+    if (!me) { b.hidden = true; return; }
+    const i = shown().slice().sort((p, q) => metres(me!, p) - metres(me!, q))[0];
+    const d = metres(me, i);
+    b.textContent = `Closest: ${i.title}, about ${d < 15 ? 'right here' : `${Math.round(d / 10) * 10} m`}`.replace('about right here', 'right here');
+    b.onclick = () => pick(i, true);
+    b.hidden = false;
+  }
+  function stop(message = '') {
+    if (watch !== undefined) navigator.geolocation.clearWatch(watch);
+    watch = undefined; me = undefined; dot?.remove(); dot = undefined;
+    $('am-near').hidden = true;
+    const b = $('am-locate'); b.setAttribute('aria-pressed', 'false'); b.querySelector('span')!.textContent = 'Show where I am';
+    say(message);
+  }
+  $('am-locate').addEventListener('click', () => {
+    if (watch !== undefined) { stop(); return; }
+    if (!('geolocation' in navigator)) { say('This device cannot share its location.'); return; }
+    say('Finding you. This can take a few seconds.');
+    let first = true;
+    watch = navigator.geolocation.watchPosition((p) => {
+      const at = { lat: p.coords.latitude, lng: p.coords.longitude };
+      if (metres(at, { lat: -34.1795, lng: 139.987 }) > 5000) { stop("You're not in Waikerie yet. The map is ready for when you get here."); return; }
+      me = at;
+      if (map) {
+        if (!dot) { const el = document.createElement('div'); el.className = 'am-me'; dot = new Marker({ element: el }).setLngLat([at.lng, at.lat]).addTo(map); }
+        dot.setLngLat([at.lng, at.lat]);
+        if (first) map.easeTo({ center: [at.lng, at.lat], zoom: Math.max(17, map.getZoom()), duration: calm ? 0 : 900 });
+      }
+      first = false; say(); near();
+    }, (e) => { if (e.code !== 1 && me) return; stop(e.code === 1 ? 'Location is turned off for this page. The map still works without it.' : 'Could not find your location. Try again outside.'); },
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    const b = $('am-locate'); b.setAttribute('aria-pressed', 'true'); b.querySelector('span')!.textContent = 'Hide where I am';
+  });
+
+  document.querySelectorAll<HTMLElement>('.am-chip').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.filter!)));
+  document.querySelectorAll<HTMLElement>('[data-item]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const i = data.items.find((x) => x.id === a.dataset.item)!;
+    if (!shown().includes(i)) { filter = 'all'; document.querySelectorAll<HTMLElement>('.am-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all'))); }
+    $('am-stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    pick(i, true);
+  }));
+
+  function start() {
+    setWorkerUrl(workerUrl);
+    const b = new LngLatBounds();
+    data.items.forEach((i) => b.extend([i.lng, i.lat]));
+    map = new GlMap({
+      container: 'am-map', style: 'https://tiles.openfreemap.org/styles/positron', bounds: b, fitBoundsOptions: { padding: pad() },
+      minZoom: 12, maxZoom: 20.5, maxBounds: [[139.93, -34.22], [140.04, -34.13]], dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      attributionControl: { compact: true },
+    });
+    map.touchZoomRotate.disableRotation();
+    map.scrollZoom.disable(); // so the page still scrolls; click the map once to turn it on
+    map.on('click', () => map!.scrollZoom.enable());
+    $('am-in').onclick = () => map!.zoomIn();
+    $('am-out').onclick = () => map!.zoomOut();
+    $('am-fit').onclick = () => setFilter('all');
+    let z = map.getZoom();
+    map.on('zoom', () => { if (Math.abs(map!.getZoom() - z) > 0.12) { z = map!.getZoom(); draw(); } });
+    map.on('zoomend', () => { z = map!.getZoom(); draw(); });
+    let styled = false;
+    const slow = setTimeout(() => { if (!styled) $('am-fallback').hidden = false; }, 9000);
+    map.on('style.load', () => {
+      styled = true; clearTimeout(slow); $('am-fallback').hidden = true;
+      // Gallery colours over the standard map.
+      for (const l of map!.getStyle().layers) {
+        const src = ('source-layer' in l && l['source-layer']) || '';
+        try {
+          if (l.type === 'background') map!.setPaintProperty(l.id, 'background-color', '#f3eedf');
+          else if (l.type === 'fill' && src === 'water') map!.setPaintProperty(l.id, 'fill-color', '#9cc8de');
+          else if (l.type === 'line' && src === 'waterway') map!.setPaintProperty(l.id, 'line-color', '#9cc8de');
+          else if (l.type === 'fill' && src === 'building') { map!.setPaintProperty(l.id, 'fill-color', '#e2d8bd'); map!.setPaintProperty(l.id, 'fill-outline-color', '#cdc09c'); }
+          else if (l.type === 'fill' && (src === 'park' || src === 'landcover')) map!.setPaintProperty(l.id, 'fill-color', '#dfe4c6');
+        } catch { /* a layer without that setting keeps its own look */ }
+      }
+      map!.addSource('walk', { type: 'geojson', data: { type: 'FeatureCollection', features: data.lines.map((c) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } })) } });
+      map!.addLayer({ id: 'walk', type: 'line', source: 'walk', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#8f2f22', 'line-width': 4, 'line-dasharray': [0.1, 2] } });
+    });
+    draw();
+  }
+  try { start(); } catch { map = undefined; $('am-fallback').hidden = false; }
+
+  const linked = data.items.find((i) => i.id === location.hash.slice(1));
+  if (linked) pick(linked, true);
+  else if (!phone.matches) showCard(data.items.find((i) => i.id === 'cod'));
+</script>

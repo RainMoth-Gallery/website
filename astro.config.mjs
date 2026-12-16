@@ -10,5 +10,5 @@ export default defineConfig({
   trailingSlash: 'always',
   // The stylesheet is small, so it goes straight into each page instead of a separate download.
   build: { inlineStylesheets: 'always' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/thanks/') && !page.endsWith('/whats-on/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thanks/') && !page.includes('/art-map-preview/') && !page.endsWith('/whats-on/') })],
 });
