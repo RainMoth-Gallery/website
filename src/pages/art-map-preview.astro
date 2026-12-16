@@ -63,7 +63,7 @@ const artworks = items.filter((i) => i.n);
     <div class="grid grid--small am-list">
       {artworks.map((i) => (
         <a class="card" href={`#${i.id}`} data-item={i.id}>
-          <div class="card__media"><Photo src={i.image} alt="" sizes="(min-width: 700px) 300px, 100vw" /></div>
+          <div class="card__media"><Photo src={i.image} alt="" label="Photo to come" sizes="(min-width: 700px) 300px, 100vw" /></div>
           <span class="am-list__t"><b class={`am-n am-n--${i.area}`}>{i.n}</b><span class="card__title" style="font-size:18px">{i.title}</span></span>
           <span class="card__sub">{i.by}</span>
         </a>

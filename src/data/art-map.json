@@ -305,6 +305,16 @@
    "n": 12
   },
   {
+   "id": "mural-new",
+   "title": "Mural, name to be confirmed",
+   "by": "Artist to be confirmed",
+   "area": "town",
+   "lat": -34.17923,
+   "lng": 139.98704,
+   "text": "Details and photo to come.",
+   "n": 13
+  },
+  {
    "id": "rosella",
    "title": "The Yellow Rosella",
    "by": "Jacqui Mason",
@@ -314,7 +324,7 @@
    "image": "/images/uploads/art-map/yellow-rosella.jpg",
    "text": "Stand between the wings and take a photo.",
    "audio": true,
-   "n": 13
+   "n": 14
   },
   {
    "id": "fishing",
@@ -325,7 +335,7 @@
    "lng": 139.985668,
    "image": "/images/uploads/art-map/boy-fishing.jpg",
    "text": "Scan the code on the wall to play a video of the mural.",
-   "n": 14
+   "n": 15
   },
   {
    "id": "rain-moth",
@@ -337,7 +347,7 @@
    "image": "/images/uploads/art-map/rain-moth.jpg",
    "text": "From grub to moth, the story runs the length of the Foodland wall.",
    "audio": true,
-   "n": 15
+   "n": 16
   },
   {
    "id": "sheep",
@@ -348,7 +358,7 @@
    "lng": 139.985104,
    "image": "/images/uploads/art-map/sheep.jpg",
    "text": "He will leave the 99 to find the one.",
-   "n": 16
+   "n": 17
   },
   {
    "id": "birds",
@@ -359,7 +369,7 @@
    "lng": 139.985417,
    "image": "/images/uploads/art-map/birds.jpg",
    "text": "River Murray birds against a wild sunset.",
-   "n": 17
+   "n": 18
   },
   {
    "id": "fruit-market",
@@ -370,7 +380,7 @@
    "lng": 139.985429,
    "image": "/images/uploads/art-map/waikerie-co.jpg",
    "text": "Look twice. The shopfront is painted on.",
-   "n": 18
+   "n": 19
   },
   {
    "id": "kookaburra",
@@ -381,7 +391,7 @@
    "lng": 139.988606,
    "image": "/images/uploads/art-map/kookaburra.jpg",
    "text": "Kookaburras painted around an old concrete water pipe.",
-   "n": 19
+   "n": 20
   },
   {
    "id": "child-dog",
@@ -392,7 +402,7 @@
    "lng": 139.988885,
    "image": "/images/uploads/art-map/child-dog.jpg",
    "text": "Two small figures in welded steel, just off the path.",
-   "n": 20
+   "n": 21
   },
   {
    "id": "pelican-shelter",
@@ -403,7 +413,7 @@
    "lng": 139.991434,
    "image": "/images/uploads/art-map/pelican-shelter.jpg",
    "text": "Look up. A steel pelican has the best view of the river.",
-   "n": 21
+   "n": 22
   },
   {
    "id": "murray",
@@ -414,7 +424,7 @@
    "lng": 139.991434,
    "image": "/images/uploads/art-map/murray-seat.jpg",
    "text": "Sit down beside Murray and his birds.",
-   "n": 22
+   "n": 23
   },
   {
    "id": "donation-bird",
@@ -425,7 +435,7 @@
    "lng": 139.991051,
    "image": "/images/uploads/art-map/donation-bird.jpg",
    "text": "Perched on the Rotary donation box.",
-   "n": 23
+   "n": 24
   },
   {
    "id": "walk-sign",
@@ -436,19 +446,30 @@
    "lng": 139.991033,
    "image": "/images/uploads/art-map/walk-sign.jpg",
    "text": "A steel pelican frames the view of the silos.",
-   "n": 24
+   "n": 25
   },
   {
    "id": "silos",
-   "title": "Waikerie Silo Art",
+   "title": "Silo art, road side",
    "by": "Jimmy Dvate and Garry Duncan",
    "area": "walk",
    "lat": -34.182348,
    "lng": 139.990818,
-   "image": "/images/uploads/art-map/silos.jpg",
-   "text": "Painted on both sides, so walk all the way around.",
+   "image": "/images/uploads/art-map/silos-road.jpg",
+   "text": "Jimmy Dvate's yabby and Garry Duncan's river scene. There is more on the other side.",
    "audio": true,
-   "n": 25
+   "n": 26
+  },
+  {
+   "id": "silos-river",
+   "title": "Silo art, river side",
+   "by": "Jimmy Dvate and Garry Duncan",
+   "area": "walk",
+   "lat": -34.18191,
+   "lng": 139.99136,
+   "image": "/images/uploads/art-map/silos.jpg",
+   "text": "Jimmy Dvate's regent parrot and Garry Duncan's river trees, seen from the Cliff Top Walk.",
+   "n": 27
   },
   {
    "id": "woman",
@@ -459,7 +480,7 @@
    "lng": 139.992618,
    "image": "/images/uploads/art-map/woman-pointing.jpg",
    "text": "She points the way along the cliff top.",
-   "n": 26
+   "n": 28
   },
   {
    "id": "pelican-path",
@@ -470,7 +491,7 @@
    "lng": 139.992586,
    "image": "/images/uploads/art-map/pelican-path.jpg",
    "text": "A welded steel pelican at ground level.",
-   "n": 27
+   "n": 29
   },
   {
    "id": "bin-gallery",
@@ -481,7 +502,6 @@
    "lng": 139.98556,
    "image": "/images/uploads/art-map/bin-gallery.jpg",
    "text": "One of the orange bins around town.",
-   "approx": true,
    "audio": true
   },
   {
@@ -515,6 +535,16 @@
    "lng": 139.984517,
    "image": "/images/uploads/art-map/bin-op-shop.jpg",
    "text": "Outside the op shop.",
+   "audio": true
+  },
+  {
+   "id": "bin-east",
+   "title": "Orange bin in town",
+   "by": "",
+   "area": "bins",
+   "lat": -34.18006,
+   "lng": 139.98705,
+   "text": "One of the orange bins around town. Photo to come.",
    "audio": true
   },
   {
