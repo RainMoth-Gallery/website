@@ -538,6 +538,17 @@
    "audio": true
   },
   {
+   "id": "bin-corner",
+   "title": "Orange bin near the moth mural",
+   "by": "",
+   "area": "bins",
+   "lat": -34.17998,
+   "lng": 139.98537,
+   "image": "/images/uploads/art-map/bin-corner.jpg",
+   "text": "On the corner by the crossing.",
+   "audio": true
+  },
+  {
    "id": "bin-east",
    "title": "Orange bin in town",
    "by": "",
