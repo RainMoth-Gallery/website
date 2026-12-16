@@ -51,6 +51,7 @@ const artworks = items.filter((i) => i.n);
     </div>
     <aside class="am-card" id="am-card" aria-live="polite" hidden></aside>
   </div>
+  <dialog class="am-photo" id="am-photo" aria-label="Photo"><img alt="" /><button type="button" aria-label="Close photo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button></dialog>
 
   <ul class="am-key">
     <li><i style="background:#8f2f22"></i>Gallery</li><li><i style="background:#4f5b32"></i>Around town</li><li><i style="background:#1d5f86"></i>Silos and cliff walk</li>
@@ -121,8 +122,17 @@ const artworks = items.filter((i) => i.n);
 
   .am-card { background: var(--cream); border-radius: var(--radius); overflow: hidden auto; max-height: min(720px, 82vh); position: relative; }
   .am-card[hidden] { display: none; }
-  .am-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .am-card__img { width: 100%; height: auto; }
   .am-card__body { padding: 18px 22px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .am-card__pic { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .am-card__pic img { display: block; }
+  .am-card__head { display: flex; flex-direction: column; gap: 8px; }
+  .am-photo { border: 0; padding: 0; background: none; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; }
+  .am-photo[open] { display: flex; align-items: center; justify-content: center; }
+  .am-photo::backdrop { background: rgba(0,0,0,.88); }
+  .am-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .am-photo button { position: absolute; right: 14px; top: 14px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .am-photo svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
   .am-card__area { font-size: 14px; font-weight: 500; color: var(--red); }
   .am-card h2 { font-size: 24px; font-weight: 600; }
   .am-card__by { font-weight: 400; }
@@ -145,16 +155,23 @@ const artworks = items.filter((i) => i.n);
     .am-chip { flex: none; }
     .am-stage { display: block; position: relative; }
     .am-mapbox { height: 74vh; height: 74svh; min-height: 440px; }
-    .am-card { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: 62%; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
-    .am-card__grid { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+    .am-card { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: 60%; box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+    .am-card__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; padding: 12px; font-size: 15px; line-height: 1.4; }
     .am-card__grid--plain { grid-template-columns: minmax(0, 1fr); }
-    .am-card__img { aspect-ratio: auto; height: 100%; min-height: 150px; }
-    .am-card__body { padding: 12px 14px 14px; gap: 4px; font-size: 15px; line-height: 1.5; }
-    .am-card__area { padding-right: 40px; }
-    .am-card h2 { font-size: 18px; padding-right: 36px; }
-    .am-card__row { margin-top: 6px; gap: 8px; }
-    .am-card .btn { min-height: 44px; padding: 0 16px; }
+    .am-card__body { display: contents; }
+    .am-card__img { width: 116px; height: 92px; object-fit: contain; }
+    .am-card__pic { width: 116px; align-self: start; }
+    .am-card__head { gap: 2px; }
+    .am-card__by { font-size: 14px; }
+    .am-card h2 { font-size: 17px; line-height: 1.25; padding-right: 36px; }
+    .am-card__area { font-size: 13px; }
+    .am-card p, .am-card__approx, .am-card__row { grid-column: 1 / -1; margin: 0; }
+    .am-card__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+    .am-card .btn { min-height: 44px; padding: 0 8px; font-size: 14px; justify-content: center; text-align: center; white-space: nowrap; }
     .am-card__x { display: flex; right: 6px; top: 6px; }
+    .has-card #am-locate { width: 48px; padding: 0; justify-content: center; }
+    .has-card #am-locate span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .has-card #am-near { display: none; }
   }
 </style>
 
@@ -170,6 +187,8 @@ const artworks = items.filter((i) => i.n);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const card = $('am-card');
+  const photo = $<HTMLDialogElement>('am-photo');
+  photo.addEventListener('click', () => photo.close());
   let filter = 'all';
   let selected: Item | undefined;
   let map: GlMap | undefined;
@@ -180,22 +199,28 @@ const artworks = items.filter((i) => i.n);
   function showCard(i?: Item) {
     selected = i;
     card.hidden = !i;
+    $('am-stage').classList.toggle('has-card', !!i);
     if (!i) { draw(); return; }
     const to = `https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lng}&travelmode=walking`;
-    card.innerHTML = `<div class="am-card__grid${i.img ? '' : ' am-card__grid--plain'}">${i.img ? `<img class="am-card__img" src="${esc(i.img)}" alt="${esc(i.title)}">` : ''}<div class="am-card__body">
-      <span class="am-card__area">${i.n ? `${i.n}. ` : ''}${esc(data.areas[i.area])}</span><h2>${esc(i.title)}</h2>
-      ${i.by ? `<span class="am-card__by">${esc(i.by)}</span>` : ''}<p>${esc(i.text)}</p>
+    card.innerHTML = `<div class="am-card__grid${i.img ? '' : ' am-card__grid--plain'}">${i.img ? `<button type="button" class="am-card__pic" aria-label="See the whole photo: ${esc(i.title)}"><img class="am-card__img" src="${esc(i.img)}" alt=""></button>` : ''}<div class="am-card__body">
+      <div class="am-card__head"><span class="am-card__area">${i.n ? `${i.n}. ` : ''}${esc(data.areas[i.area])}</span><h2>${esc(i.title)}</h2>
+      ${i.by ? `<span class="am-card__by">${esc(i.by)}</span>` : ''}</div><p>${esc(i.text)}</p>
       ${i.approx ? '<span class="am-card__approx">Exact spot still to be checked.</span>' : ''}
-      <div class="am-card__row"><a class="btn btn--solid" href="${to}" target="_blank" rel="noopener">Get directions</a>${i.audio ? `<a class="btn" href="${data.storytowns}" target="_blank" rel="noopener">Hear it on Storytowns</a>` : ''}</div>
+      <div class="am-card__row"><a class="btn btn--solid" href="${to}" target="_blank" rel="noopener">Get directions</a>${i.audio ? `<a class="btn" href="${data.storytowns}" target="_blank" rel="noopener">Storytowns audio</a>` : ''}</div>
       </div></div><button type="button" class="am-card__x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>`;
     card.scrollTop = 0;
     card.querySelector('.am-card__x')!.addEventListener('click', () => showCard());
+    card.querySelector('.am-card__pic')?.addEventListener('click', () => {
+      const img = photo.querySelector('img')!;
+      img.src = i.img; img.alt = i.title;
+      photo.showModal();
+    });
     draw();
   }
 
   // Space kept clear around the pins when zooming to fit: the buttons, and on phones the card.
   const pad = () => phone.matches
-    ? { top: 80, left: 34, right: 70, bottom: selected ? 250 : 40 }
+    ? { top: 80, left: 34, right: 70, bottom: selected ? card.offsetHeight + 40 : 40 }
     : { top: 90, left: 60, right: 90, bottom: 60 };
 
   function fit(list: Item[], max = 19.3) {
@@ -208,10 +233,13 @@ const artworks = items.filter((i) => i.n);
   function pick(i: Item, move = false) {
     showCard(i);
     if (!map) return;
+    // The part of the map left clear by the buttons and, on phones, the card.
+    const w = map.getContainer().clientWidth, h = map.getContainer().clientHeight;
+    const top = 70, bottom = phone.matches ? h - card.offsetHeight - 8 : h;
+    if (phone.matches && !move) $('am-stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
     const p = map.project([i.lng, i.lat]);
-    const box = map.getContainer();
-    const hidden = p.x < 30 || p.x > box.clientWidth - 70 || p.y < 70 || p.y > box.clientHeight - (phone.matches ? 260 : 40);
-    if (move || hidden) map.easeTo({ center: [i.lng, i.lat], zoom: move ? Math.max(map.getZoom(), 18.4) : map.getZoom(), offset: phone.matches ? [0, -90] : [0, 0], duration: calm ? 0 : 900 });
+    const hidden = p.x < 30 || p.x > w - 80 || p.y < top || p.y > bottom - 36;
+    if (move || hidden) map.easeTo({ center: [i.lng, i.lat], zoom: move ? Math.max(map.getZoom(), 18.4) : map.getZoom(), offset: phone.matches ? [0, (top + bottom) / 2 - h / 2] : [0, 0], duration: calm ? 0 : 700 });
   }
 
   // Pins that would overlap at this zoom are shown as one group. Tap it to zoom in.
@@ -222,7 +250,7 @@ const artworks = items.filter((i) => i.n);
     const groups: { x: number; y: number; items: Item[] }[] = [];
     for (const i of shown()) {
       const p = map.project([i.lng, i.lat]);
-      const g = groups.find((o) => Math.hypot(o.x - p.x, o.y - p.y) < 40);
+      const g = i === selected ? undefined : groups.find((o) => o.items[0] !== selected && Math.hypot(o.x - p.x, o.y - p.y) < 40);
       if (g) { g.items.push(i); const k = g.items.length; g.x += (p.x - g.x) / k; g.y += (p.y - g.y) / k; }
       else groups.push({ x: p.x, y: p.y, items: [i] });
     }
@@ -242,7 +270,7 @@ const artworks = items.filter((i) => i.n);
           el.className = `am-pin am-group${gallery ? ' am-n--gallery' : ''}${selected && g.items.includes(selected) ? ' is-on' : ''}`;
           el.textContent = gallery ? (g.items.every((x) => x.area === 'gallery') ? `${g.items.length} at the gallery` : `Gallery area: ${g.items.length}`) : String(g.items.length);
           el.setAttribute('aria-label', `${g.items.length} artworks close together. Zoom in.`);
-          el.addEventListener('click', () => fit(g.items, 20));
+          el.addEventListener('click', () => { if (phone.matches) showCard(); fit(g.items, 20); });
         }
         const at: [number, number] = single ? [i.lng, i.lat] : [g.items.reduce((s, x) => s + x.lng, 0) / g.items.length, g.items.reduce((s, x) => s + x.lat, 0) / g.items.length];
         markers.push(new Marker({ element: el }).setLngLat(at).addTo(map));
