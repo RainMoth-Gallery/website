@@ -179,28 +179,100 @@
    "n": 1
   },
   {
-   "id": "garden",
-   "title": "Nature's Corridor garden",
-   "by": "Michael Black, Anthony Leske, Alan Key and Julie Shaw",
+   "id": "fountain",
+   "title": "Fountain river sculpture",
+   "by": "Anthony Leske, 2012",
    "area": "gallery",
-   "lat": -34.178233,
-   "lng": 139.985684,
-   "image": "/images/uploads/Out door art/Public-Art_RainMoth_Natures_corridor-garden_WEB.jpg",
-   "text": "Stone, metal and mosaics beside a painted river.",
+   "lat": -34.17829,
+   "lng": 139.985623,
+   "image": "/images/uploads/Out door art/Public-art_fountain_sculture-WEB.jpg",
+   "text": "Fish, a turtle and a yabby cut into a metal river at the front of the wing.",
    "approx": true,
    "n": 2
   },
   {
-   "id": "wave-seat",
-   "title": "Mosaic wave seat",
-   "by": "Local students and community groups, 1999",
+   "id": "garden",
+   "title": "Nature's Corridor garden",
+   "by": "Michael Black, Anthony Leske, Alan Key and Julie Shaw",
    "area": "gallery",
-   "lat": -34.178178,
-   "lng": 139.985518,
-   "image": "/images/uploads/Out door art/Public-Art-Rainmoth-mosaic_Wave-seat_WEB-1.jpg",
-   "text": "Take a seat and read the words set into the wave.",
+   "lat": -34.178268,
+   "lng": 139.98569,
+   "image": "/images/uploads/Out door art/Public-Art_RainMoth_Natures_corridor-garden_WEB.jpg",
+   "text": "Stone, metal and five round mosaics beside a painted river.",
    "approx": true,
    "n": 3
+  },
+  {
+   "id": "mosaic-steamer",
+   "title": "Paddle steamer mosaic",
+   "by": "Alan Key",
+   "area": "gallery",
+   "lat": -34.178296,
+   "lng": 139.985674,
+   "image": "/images/uploads/Out door art/Public-Art_RainMoth_Natures_corridor-garden-mosaic-paddlesteamer_WEB.jpg",
+   "text": "A red paddle wheel, a puff of smoke and the sun over the river.",
+   "approx": true,
+   "n": 4
+  },
+  {
+   "id": "mosaic-pelicans",
+   "title": "Pelican mosaic",
+   "by": "Alan Key",
+   "area": "gallery",
+   "lat": -34.178245,
+   "lng": 139.985663,
+   "image": "/images/uploads/Public-Art_RainMoth_Natures_corridor-garden-mosaic-pelican-WEB.jpg",
+   "text": "Two pelicans float above a river full of fish.",
+   "approx": true,
+   "n": 5
+  },
+  {
+   "id": "mosaic-kingfishers",
+   "title": "Kingfisher mosaic",
+   "by": "Alan Key",
+   "area": "gallery",
+   "lat": -34.178233,
+   "lng": 139.985684,
+   "image": "/images/uploads/Public-Art_RainMoth_Natures_corridor-garden-mosaic-WEB.jpg",
+   "text": "Two birds share a branch over the water. Look for the frog below.",
+   "approx": true,
+   "n": 6
+  },
+  {
+   "id": "mosaic-parrots",
+   "title": "Parrot mosaic",
+   "by": "Alan Key",
+   "area": "gallery",
+   "lat": -34.178252,
+   "lng": 139.985707,
+   "image": "/images/uploads/Public-Art_RainMoth_Natures_corridor-garden-mosaic-parrots-WEB.jpg",
+   "text": "Three golden parrots in a row on a gum branch.",
+   "approx": true,
+   "n": 7
+  },
+  {
+   "id": "mosaic-yabbies",
+   "title": "Yabby mosaic",
+   "by": "Alan Key",
+   "area": "gallery",
+   "lat": -34.178224,
+   "lng": 139.985725,
+   "image": "/images/uploads/Public-Art_RainMoth_Natures_corridor-garden-mosaic-yabby-WEB.jpg",
+   "text": "Six yabbies in six colours, with fish swimming between them.",
+   "approx": true,
+   "n": 8
+  },
+  {
+   "id": "vine-sign",
+   "title": "Gallery sign and vine",
+   "by": "Anthony Leske",
+   "area": "gallery",
+   "lat": -34.178205,
+   "lng": 139.985739,
+   "image": "/images/uploads/Public-Art_RainMoth_Vine_Sign_WEB.jpg",
+   "text": "The gallery moth in cut metal, with a rusted vine growing up the post.",
+   "approx": true,
+   "n": 9
   },
   {
    "id": "fauna",
@@ -210,21 +282,68 @@
    "lat": -34.178177,
    "lng": 139.985599,
    "image": "/images/uploads/Public-Art-Rainmoth_fauna-mosaics_WEB.jpg",
-   "text": "River animals in mosaic, framed in metal.",
+   "text": "Four panels of river animals in mosaic, framed in metal by Richard Hall.",
    "approx": true,
-   "n": 4
+   "more": [
+    "/images/uploads/art-map/fauna-turtle.jpg",
+    "/images/uploads/art-map/fauna-fish.jpg",
+    "/images/uploads/art-map/fauna-pelican.jpg"
+   ],
+   "n": 10
   },
   {
    "id": "mosaic-moths",
-   "title": "Mosaic rain moths",
-   "by": "Waikerie High School students",
+   "title": "Flight of the Rainmoth",
+   "by": "Waikerie High School students, 2008",
    "area": "gallery",
    "lat": -34.1782,
    "lng": 139.985564,
    "image": "/images/uploads/Out door art/Public_Art_RainMoth_Mosaic_RainMoths_WEB.jpg",
-   "text": "Bright moths resting on the gallery walls.",
+   "text": "Bright mosaic rain moths resting on the gallery wall.",
    "approx": true,
-   "n": 5
+   "n": 11
+  },
+  {
+   "id": "wave-seat",
+   "title": "Mosaic wave seat",
+   "by": "Local students and community groups, 1999",
+   "area": "gallery",
+   "lat": -34.178178,
+   "lng": 139.985518,
+   "image": "/images/uploads/Out door art/Public-Art-Rainmoth-mosaic_Wave-seat_WEB-1.jpg",
+   "text": "Take a seat and read the words set into the wave. The railing above was made in the same project.",
+   "approx": true,
+   "more": [
+    "/images/uploads/art-map/gallery-railing.jpg"
+   ],
+   "n": 12
+  },
+  {
+   "id": "banners",
+   "title": "Painted gallery sign",
+   "by": "Lyn Anstey",
+   "area": "gallery",
+   "lat": -34.178127,
+   "lng": 139.985489,
+   "image": "/images/uploads/art-map/banner-wattle.jpg",
+   "more": [
+    "/images/uploads/art-map/banner-gum.jpg"
+   ],
+   "text": "Yellow blossom on one side and red gum blossom on the other.",
+   "approx": true,
+   "n": 13
+  },
+  {
+   "id": "window",
+   "title": "Nature's Corridor window",
+   "by": "Liz and Clint Frankel, 2009",
+   "area": "gallery",
+   "lat": -34.178139,
+   "lng": 139.985639,
+   "image": "/images/uploads/art-map/corridor-window.jpg",
+   "text": "Birds, a river red gum and life under the water, in glass. This one is inside, so come in when the gallery is open.",
+   "approx": true,
+   "n": 14
   },
   {
    "id": "steamers",
@@ -235,7 +354,7 @@
    "lng": 139.985694,
    "image": "/images/uploads/art-map/paddle-steamers.jpg",
    "text": "PS Waikerie and PS Etona on the river, behind the gallery.",
-   "n": 6
+   "n": 15
   },
   {
    "id": "cod",
@@ -247,7 +366,7 @@
    "image": "/images/uploads/art-map/murray-cod.jpg",
    "text": "The largest freshwater fish in Australia, on the corner of Peake Terrace and Rowe Street.",
    "audio": true,
-   "n": 7
+   "n": 16
   },
   {
    "id": "wei-kari",
@@ -258,7 +377,7 @@
    "lng": 139.984197,
    "image": "/images/uploads/art-map/wei-kari.jpg",
    "text": "Five steel panels with rain moths cut through them. Wei kari is the name that gave the town its own.",
-   "n": 8
+   "n": 17
   },
   {
    "id": "pelicans",
@@ -269,7 +388,7 @@
    "lng": 139.984843,
    "image": "/images/uploads/art-map/pelicans-posts.jpg",
    "text": "Two steel pelicans watch over the entrance to Waikerie Water and Nature Play.",
-   "n": 9
+   "n": 18
   },
   {
    "id": "frame",
@@ -280,7 +399,7 @@
    "lng": 139.985661,
    "image": "/images/uploads/art-map/frame.jpg",
    "text": "Stand inside for a photo with the river behind you. Look for the moth on the corner.",
-   "n": 10
+   "n": 19
   },
   {
    "id": "jetty",
@@ -291,7 +410,7 @@
    "lng": 139.98626,
    "image": "/images/uploads/art-map/old-jetty.jpg",
    "text": "Barrels, birds and a loaded jetty in front of Woolworths.",
-   "n": 11
+   "n": 20
   },
   {
    "id": "gateway",
@@ -302,7 +421,7 @@
    "lng": 139.98663,
    "image": "/images/uploads/art-map/gateway.jpg",
    "text": "Local faces, birds and an old fire truck cover the whole wall.",
-   "n": 12
+   "n": 21
   },
   {
    "id": "mural-new",
@@ -312,7 +431,7 @@
    "lat": -34.17923,
    "lng": 139.98704,
    "text": "Details and photo to come.",
-   "n": 13
+   "n": 22
   },
   {
    "id": "rosella",
@@ -324,7 +443,7 @@
    "image": "/images/uploads/art-map/yellow-rosella.jpg",
    "text": "Stand between the wings and take a photo.",
    "audio": true,
-   "n": 14
+   "n": 23
   },
   {
    "id": "fishing",
@@ -335,7 +454,7 @@
    "lng": 139.985668,
    "image": "/images/uploads/art-map/boy-fishing.jpg",
    "text": "Scan the code on the wall to play a video of the mural.",
-   "n": 15
+   "n": 24
   },
   {
    "id": "rain-moth",
@@ -347,7 +466,7 @@
    "image": "/images/uploads/art-map/rain-moth.jpg",
    "text": "From grub to moth, the story runs the length of the Foodland wall.",
    "audio": true,
-   "n": 16
+   "n": 25
   },
   {
    "id": "sheep",
@@ -358,7 +477,7 @@
    "lng": 139.985104,
    "image": "/images/uploads/art-map/sheep.jpg",
    "text": "He will leave the 99 to find the one.",
-   "n": 17
+   "n": 26
   },
   {
    "id": "birds",
@@ -369,7 +488,7 @@
    "lng": 139.985417,
    "image": "/images/uploads/art-map/birds.jpg",
    "text": "River Murray birds against a wild sunset.",
-   "n": 18
+   "n": 27
   },
   {
    "id": "fruit-market",
@@ -380,7 +499,7 @@
    "lng": 139.985429,
    "image": "/images/uploads/art-map/waikerie-co.jpg",
    "text": "Look twice. The shopfront is painted on.",
-   "n": 19
+   "n": 28
   },
   {
    "id": "kookaburra",
@@ -391,7 +510,7 @@
    "lng": 139.988606,
    "image": "/images/uploads/art-map/kookaburra.jpg",
    "text": "Kookaburras painted around an old concrete water pipe.",
-   "n": 20
+   "n": 29
   },
   {
    "id": "child-dog",
@@ -402,7 +521,7 @@
    "lng": 139.988885,
    "image": "/images/uploads/art-map/child-dog.jpg",
    "text": "Two small figures in welded steel, just off the path.",
-   "n": 21
+   "n": 30
   },
   {
    "id": "pelican-shelter",
@@ -413,7 +532,7 @@
    "lng": 139.991434,
    "image": "/images/uploads/art-map/pelican-shelter.jpg",
    "text": "Look up. A steel pelican has the best view of the river.",
-   "n": 22
+   "n": 31
   },
   {
    "id": "murray",
@@ -424,7 +543,7 @@
    "lng": 139.991434,
    "image": "/images/uploads/art-map/murray-seat.jpg",
    "text": "Sit down beside Murray and his birds.",
-   "n": 23
+   "n": 32
   },
   {
    "id": "donation-bird",
@@ -435,7 +554,7 @@
    "lng": 139.991051,
    "image": "/images/uploads/art-map/donation-bird.jpg",
    "text": "Perched on the Rotary donation box.",
-   "n": 24
+   "n": 33
   },
   {
    "id": "walk-sign",
@@ -446,7 +565,7 @@
    "lng": 139.991033,
    "image": "/images/uploads/art-map/walk-sign.jpg",
    "text": "A steel pelican frames the view of the silos.",
-   "n": 25
+   "n": 34
   },
   {
    "id": "silos",
@@ -458,7 +577,7 @@
    "image": "/images/uploads/art-map/silos-road.jpg",
    "text": "Jimmy Dvate's yabby and Garry Duncan's river scene. There is more on the other side.",
    "audio": true,
-   "n": 26
+   "n": 35
   },
   {
    "id": "silos-river",
@@ -469,7 +588,7 @@
    "lng": 139.99136,
    "image": "/images/uploads/art-map/silos.jpg",
    "text": "Jimmy Dvate's regent parrot and Garry Duncan's river trees, seen from the Cliff Top Walk.",
-   "n": 27
+   "n": 36
   },
   {
    "id": "woman",
@@ -480,7 +599,7 @@
    "lng": 139.992618,
    "image": "/images/uploads/art-map/woman-pointing.jpg",
    "text": "She points the way along the cliff top.",
-   "n": 28
+   "n": 37
   },
   {
    "id": "pelican-path",
@@ -491,7 +610,7 @@
    "lng": 139.992586,
    "image": "/images/uploads/art-map/pelican-path.jpg",
    "text": "A welded steel pelican at ground level.",
-   "n": 29
+   "n": 38
   },
   {
    "id": "bin-gallery",

@@ -9,7 +9,7 @@ const areas: Record<string, string> = { gallery: 'At the gallery', town: 'Around
 const items = data.items as Array<any>;
 const client = {
   storytowns: data.storytowns, lines: data.lines, areas,
-  items: items.map(({ image, ...i }) => ({ ...i, img: image ? responsive(image).src : '', thumb: image ? imageCopies(image)?.[0]?.url ?? image : '' })),
+  items: items.map(({ image, more, ...i }) => ({ ...i, pics: [image, ...(more ?? [])].filter(Boolean).map((p: string) => responsive(p).src), img: image ? responsive(image).src : '', thumb: image ? imageCopies(image)?.[0]?.url ?? image : '' })),
 };
 const chips = [['all', 'All'], ['gallery', 'Gallery'], ['town', 'Around town'], ['walk', 'Silos and cliff walk'], ['bins', 'Orange bins'], ['pocket', 'Pocket Galleries'], ['audio', 'On Storytowns']];
 const artworks = items.filter((i) => i.n);
@@ -138,6 +138,10 @@ const artworks = items.filter((i) => i.n);
   .am-card__by { font-weight: 400; }
   .am-card__approx { font-size: 14px; color: #444; }
   .am-card__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .am-card__more { display: flex; gap: 8px; }
+  .am-card__more button { width: 56px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+  .am-card__more button[aria-pressed='true'] { border-color: var(--red); }
+  .am-card__more img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .am-card__x { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
   .am-card__x svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 
@@ -165,7 +169,7 @@ const artworks = items.filter((i) => i.n);
     .am-card__by { font-size: 14px; }
     .am-card h2 { font-size: 17px; line-height: 1.25; padding-right: 36px; }
     .am-card__area { font-size: 13px; }
-    .am-card p, .am-card__approx, .am-card__row { grid-column: 1 / -1; margin: 0; }
+    .am-card p, .am-card__more, .am-card__approx, .am-card__row { grid-column: 1 / -1; margin: 0; }
     .am-card__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
     .am-card .btn { min-height: 44px; padding: 0 8px; font-size: 14px; justify-content: center; text-align: center; white-space: nowrap; }
     .am-card__x { display: flex; right: 6px; top: 6px; }
@@ -180,7 +184,7 @@ const artworks = items.filter((i) => i.n);
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
   import 'maplibre-gl/dist/maplibre-gl.css';
 
-  type Item = { id: string; n?: number; title: string; by: string; area: string; lat: number; lng: number; text: string; img: string; thumb: string; approx?: boolean; audio?: boolean };
+  type Item = { id: string; n?: number; title: string; by: string; area: string; lat: number; lng: number; text: string; img: string; pics: string[]; thumb: string; approx?: boolean; audio?: boolean };
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const data = JSON.parse($('am-data').textContent!) as { storytowns: string; lines: [number, number][][]; areas: Record<string, string>; items: Item[] };
   const phone = matchMedia('(max-width: 900px)');
@@ -205,14 +209,22 @@ const artworks = items.filter((i) => i.n);
     card.innerHTML = `<div class="am-card__grid${i.img ? '' : ' am-card__grid--plain'}">${i.img ? `<button type="button" class="am-card__pic" aria-label="See the whole photo: ${esc(i.title)}"><img class="am-card__img" src="${esc(i.img)}" alt=""></button>` : ''}<div class="am-card__body">
       <div class="am-card__head"><span class="am-card__area">${i.n ? `${i.n}. ` : ''}${esc(data.areas[i.area])}</span><h2>${esc(i.title)}</h2>
       ${i.by ? `<span class="am-card__by">${esc(i.by)}</span>` : ''}</div><p>${esc(i.text)}</p>
+      ${i.pics.length > 1 ? `<div class="am-card__more">${i.pics.map((p, k) => `<button type="button" data-pic="${k}" aria-label="Show photo ${k + 1} of ${i.pics.length}" aria-pressed="${k === 0}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>` : ''}
       ${i.approx ? '<span class="am-card__approx">Exact spot still to be checked.</span>' : ''}
       <div class="am-card__row"><a class="btn btn--solid" href="${to}" target="_blank" rel="noopener">Get directions</a>${i.audio ? `<a class="btn" href="${data.storytowns}" target="_blank" rel="noopener">Storytowns audio</a>` : ''}</div>
       </div></div><button type="button" class="am-card__x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>`;
     card.scrollTop = 0;
     card.querySelector('.am-card__x')!.addEventListener('click', () => showCard());
+    let pic = 0;
+    const thumbs = card.querySelectorAll<HTMLElement>('[data-pic]');
+    thumbs.forEach((b) => b.addEventListener('click', () => {
+      pic = Number(b.dataset.pic);
+      card.querySelector<HTMLImageElement>('.am-card__img')!.src = i.pics[pic];
+      thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+    }));
     card.querySelector('.am-card__pic')?.addEventListener('click', () => {
       const img = photo.querySelector('img')!;
-      img.src = i.img; img.alt = i.title;
+      img.src = i.pics[pic]; img.alt = i.title;
       photo.showModal();
     });
     draw();
@@ -223,7 +235,7 @@ const artworks = items.filter((i) => i.n);
     ? { top: 80, left: 34, right: 70, bottom: selected ? card.offsetHeight + 40 : 40 }
     : { top: 90, left: 60, right: 90, bottom: 60 };
 
-  function fit(list: Item[], max = 19.3) {
+  function fit(list: Item[], max = 20.6) {
     if (!map || !list.length) return;
     const b = new LngLatBounds();
     list.forEach((i) => b.extend([i.lng, i.lat]));
@@ -239,7 +251,7 @@ const artworks = items.filter((i) => i.n);
     if (phone.matches && !move) $('am-stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
     const p = map.project([i.lng, i.lat]);
     const hidden = p.x < 30 || p.x > w - 80 || p.y < top || p.y > bottom - 36;
-    if (move || hidden) map.easeTo({ center: [i.lng, i.lat], zoom: move ? Math.max(map.getZoom(), 18.4) : map.getZoom(), offset: phone.matches ? [0, (top + bottom) / 2 - h / 2] : [0, 0], duration: calm ? 0 : 700 });
+    if (move || hidden) map.easeTo({ center: [i.lng, i.lat], zoom: move ? Math.max(map.getZoom(), i.area === 'gallery' ? 20.8 : 18.4) : map.getZoom(), offset: phone.matches ? [0, (top + bottom) / 2 - h / 2] : [0, 0], duration: calm ? 0 : 700 });
   }
 
   // Pins that would overlap at this zoom are shown as one group. Tap it to zoom in.
@@ -254,7 +266,7 @@ const artworks = items.filter((i) => i.n);
       if (g) { g.items.push(i); const k = g.items.length; g.x += (p.x - g.x) / k; g.y += (p.y - g.y) / k; }
       else groups.push({ x: p.x, y: p.y, items: [i] });
     }
-    const top = map.getZoom() > 19.9;
+    const top = map.getZoom() > 21.3;
     for (const g of groups) {
       const single = g.items.length === 1 || top;
       for (const i of single ? g.items : [g.items[0]]) {
@@ -266,11 +278,11 @@ const artworks = items.filter((i) => i.n);
           el.setAttribute('aria-label', i.title);
           el.addEventListener('click', () => pick(i));
         } else {
-          const gallery = g.items.some((x) => x.area === 'gallery') && g.items.filter((x) => x.area === 'gallery').length >= g.items.length / 2;
+          const gallery = filter !== 'gallery' && map.getZoom() < 19 && g.items.some((x) => x.area === 'gallery') && g.items.filter((x) => x.area === 'gallery').length >= g.items.length / 2;
           el.className = `am-pin am-group${gallery ? ' am-n--gallery' : ''}${selected && g.items.includes(selected) ? ' is-on' : ''}`;
           el.textContent = gallery ? (g.items.every((x) => x.area === 'gallery') ? `${g.items.length} at the gallery` : `Gallery area: ${g.items.length}`) : String(g.items.length);
           el.setAttribute('aria-label', `${g.items.length} artworks close together. Zoom in.`);
-          el.addEventListener('click', () => { if (phone.matches) showCard(); fit(g.items, 20); });
+          el.addEventListener('click', () => { if (phone.matches) showCard(); fit(g.items, 21.4); });
         }
         const at: [number, number] = single ? [i.lng, i.lat] : [g.items.reduce((s, x) => s + x.lng, 0) / g.items.length, g.items.reduce((s, x) => s + x.lat, 0) / g.items.length];
         markers.push(new Marker({ element: el }).setLngLat(at).addTo(map));
@@ -346,7 +358,7 @@ const artworks = items.filter((i) => i.n);
     data.items.forEach((i) => b.extend([i.lng, i.lat]));
     map = new GlMap({
       container: 'am-map', style: 'https://tiles.openfreemap.org/styles/positron', bounds: b, fitBoundsOptions: { padding: pad() },
-      minZoom: 12, maxZoom: 20.5, maxBounds: [[139.93, -34.22], [140.04, -34.13]], dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      minZoom: 12, maxZoom: 21.5, maxBounds: [[139.93, -34.22], [140.04, -34.13]], dragRotate: false, pitchWithRotate: false, touchPitch: false,
       attributionControl: { compact: true },
     });
     map.touchZoomRotate.disableRotation();
