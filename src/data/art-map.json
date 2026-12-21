@@ -287,6 +287,7 @@
    "more": [
     "/images/uploads/art-map/fauna-turtle.jpg",
     "/images/uploads/art-map/fauna-fish.jpg",
+    "/images/uploads/art-map/fauna-possum.jpg",
     "/images/uploads/art-map/fauna-pelican.jpg"
    ],
    "n": 10
@@ -334,6 +335,17 @@
    "n": 13
   },
   {
+   "id": "fuse-box",
+   "title": "Fuse box mural",
+   "by": "Julie Shaw",
+   "area": "gallery",
+   "lat": -34.17823,
+   "lng": 139.98568,
+   "image": "/images/uploads/art-map/fuse-box.jpg",
+   "text": "The fuse box painted as a window through old stone, looking out to the river cliffs and trees. Find the moth at the bottom.",
+   "n": 14
+  },
+  {
    "id": "window",
    "title": "Nature's Corridor window",
    "by": "Liz and Clint Frankel, 2009",
@@ -343,7 +355,7 @@
    "image": "/images/uploads/art-map/corridor-window.jpg",
    "text": "Birds, a river red gum and life under the water, in glass. This one is inside, so come in when the gallery is open.",
    "approx": true,
-   "n": 14
+   "n": 15
   },
   {
    "id": "steamers",
@@ -354,7 +366,7 @@
    "lng": 139.985694,
    "image": "/images/uploads/art-map/paddle-steamers.jpg",
    "text": "PS Waikerie and PS Etona on the river, behind the gallery.",
-   "n": 15
+   "n": 16
   },
   {
    "id": "cod",
@@ -366,29 +378,29 @@
    "image": "/images/uploads/art-map/murray-cod.jpg",
    "text": "The largest freshwater fish in Australia, on the corner of Peake Terrace and Rowe Street.",
    "audio": true,
-   "n": 16
+   "n": 17
   },
   {
    "id": "wei-kari",
    "title": "Wei kari moth panels",
-   "by": "Artist to be confirmed",
+   "by": "Anthony Leske",
    "area": "town",
    "lat": -34.176384,
    "lng": 139.984197,
    "image": "/images/uploads/art-map/wei-kari.jpg",
    "text": "Five steel panels with rain moths cut through them. Wei kari is the name that gave the town its own.",
-   "n": 17
+   "n": 18
   },
   {
    "id": "pelicans",
    "title": "Pelicans on posts",
-   "by": "Artist to be confirmed",
+   "by": "Anthony Leske",
    "area": "town",
    "lat": -34.175694,
    "lng": 139.984843,
    "image": "/images/uploads/art-map/pelicans-posts.jpg",
    "text": "Two steel pelicans watch over the entrance to Waikerie Water and Nature Play.",
-   "n": 18
+   "n": 19
   },
   {
    "id": "frame",
@@ -399,7 +411,7 @@
    "lng": 139.985661,
    "image": "/images/uploads/art-map/frame.jpg",
    "text": "Stand inside for a photo with the river behind you. Look for the moth on the corner.",
-   "n": 19
+   "n": 20
   },
   {
    "id": "jetty",
@@ -410,7 +422,7 @@
    "lng": 139.98626,
    "image": "/images/uploads/art-map/old-jetty.jpg",
    "text": "Barrels, birds and a loaded jetty in front of Woolworths.",
-   "n": 20
+   "n": 21
   },
   {
    "id": "gateway",
@@ -421,17 +433,17 @@
    "lng": 139.98663,
    "image": "/images/uploads/art-map/gateway.jpg",
    "text": "Local faces, birds and an old fire truck cover the whole wall.",
-   "n": 21
+   "n": 22
   },
   {
    "id": "mural-new",
-   "title": "Mural, name to be confirmed",
-   "by": "Artist to be confirmed",
+   "title": "Jacaranda Trees",
+   "by": "Susan Skujins",
    "area": "town",
    "lat": -34.17923,
    "lng": 139.98704,
-   "text": "Details and photo to come.",
-   "n": 22
+   "text": "Painted jacaranda trees in full purple flower. Photo to come.",
+   "n": 23
   },
   {
    "id": "rosella",
@@ -443,7 +455,7 @@
    "image": "/images/uploads/art-map/yellow-rosella.jpg",
    "text": "Stand between the wings and take a photo.",
    "audio": true,
-   "n": 23
+   "n": 24
   },
   {
    "id": "fishing",
@@ -454,7 +466,7 @@
    "lng": 139.985668,
    "image": "/images/uploads/art-map/boy-fishing.jpg",
    "text": "Scan the code on the wall to play a video of the mural.",
-   "n": 24
+   "n": 25
   },
   {
    "id": "rain-moth",
@@ -466,7 +478,7 @@
    "image": "/images/uploads/art-map/rain-moth.jpg",
    "text": "From grub to moth, the story runs the length of the Foodland wall.",
    "audio": true,
-   "n": 25
+   "n": 26
   },
   {
    "id": "sheep",
@@ -477,7 +489,7 @@
    "lng": 139.985104,
    "image": "/images/uploads/art-map/sheep.jpg",
    "text": "He will leave the 99 to find the one.",
-   "n": 26
+   "n": 27
   },
   {
    "id": "birds",
@@ -488,7 +500,7 @@
    "lng": 139.985417,
    "image": "/images/uploads/art-map/birds.jpg",
    "text": "River Murray birds against a wild sunset.",
-   "n": 27
+   "n": 28
   },
   {
    "id": "fruit-market",
@@ -499,7 +511,7 @@
    "lng": 139.985429,
    "image": "/images/uploads/art-map/waikerie-co.jpg",
    "text": "Look twice. The shopfront is painted on.",
-   "n": 28
+   "n": 29
   },
   {
    "id": "kookaburra",
@@ -510,51 +522,51 @@
    "lng": 139.988606,
    "image": "/images/uploads/art-map/kookaburra.jpg",
    "text": "Kookaburras painted around an old concrete water pipe.",
-   "n": 29
+   "n": 30
   },
   {
    "id": "child-dog",
    "title": "Child and dog",
-   "by": "Artist to be confirmed",
+   "by": "Rob Manning",
    "area": "walk",
    "lat": -34.179179,
    "lng": 139.988885,
    "image": "/images/uploads/art-map/child-dog.jpg",
    "text": "Two small figures in welded steel, just off the path.",
-   "n": 30
+   "n": 31
   },
   {
    "id": "pelican-shelter",
    "title": "Pelican on the shelter",
-   "by": "Artist to be confirmed",
+   "by": "Rob Manning",
    "area": "walk",
    "lat": -34.181428,
    "lng": 139.991434,
    "image": "/images/uploads/art-map/pelican-shelter.jpg",
    "text": "Look up. A steel pelican has the best view of the river.",
-   "n": 31
+   "n": 32
   },
   {
    "id": "murray",
    "title": "Murray and the selfie seat",
-   "by": "Artist to be confirmed",
+   "by": "Rob Manning",
    "area": "walk",
    "lat": -34.181546,
    "lng": 139.991434,
    "image": "/images/uploads/art-map/murray-seat.jpg",
    "text": "Sit down beside Murray and his birds.",
-   "n": 32
+   "n": 33
   },
   {
    "id": "donation-bird",
    "title": "Steel bird",
-   "by": "Artist to be confirmed",
+   "by": "Rob Manning",
    "area": "walk",
    "lat": -34.181649,
    "lng": 139.991051,
    "image": "/images/uploads/art-map/donation-bird.jpg",
    "text": "Perched on the Rotary donation box.",
-   "n": 33
+   "n": 34
   },
   {
    "id": "walk-sign",
@@ -565,7 +577,7 @@
    "lng": 139.991033,
    "image": "/images/uploads/art-map/walk-sign.jpg",
    "text": "A steel pelican frames the view of the silos.",
-   "n": 34
+   "n": 35
   },
   {
    "id": "silos",
@@ -577,7 +589,7 @@
    "image": "/images/uploads/art-map/silos-road.jpg",
    "text": "Jimmy Dvate's yabby and Garry Duncan's river scene. There is more on the other side.",
    "audio": true,
-   "n": 35
+   "n": 36
   },
   {
    "id": "silos-river",
@@ -588,29 +600,29 @@
    "lng": 139.99136,
    "image": "/images/uploads/art-map/silos.jpg",
    "text": "Jimmy Dvate's regent parrot and Garry Duncan's river trees, seen from the Cliff Top Walk.",
-   "n": 36
+   "n": 37
   },
   {
    "id": "woman",
    "title": "Woman pointing",
-   "by": "Artist to be confirmed",
+   "by": "Rob Manning",
    "area": "walk",
    "lat": -34.182415,
    "lng": 139.992618,
    "image": "/images/uploads/art-map/woman-pointing.jpg",
    "text": "She points the way along the cliff top.",
-   "n": 37
+   "n": 38
   },
   {
    "id": "pelican-path",
    "title": "Pelican on the path",
-   "by": "Artist to be confirmed",
+   "by": "Rob Manning",
    "area": "walk",
    "lat": -34.182472,
    "lng": 139.992586,
    "image": "/images/uploads/art-map/pelican-path.jpg",
    "text": "A welded steel pelican at ground level.",
-   "n": 38
+   "n": 39
   },
   {
    "id": "bin-gallery",
