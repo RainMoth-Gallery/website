@@ -350,11 +350,10 @@
    "title": "Nature's Corridor window",
    "by": "Liz and Clint Frankel, 2009",
    "area": "gallery",
-   "lat": -34.178139,
-   "lng": 139.985639,
+   "lat": -34.17821,
+   "lng": 139.9857,
    "image": "/images/uploads/art-map/corridor-window.jpg",
    "text": "Birds, a river red gum and life under the water, in glass. This one is inside, so come in when the gallery is open.",
-   "approx": true,
    "n": 15
   },
   {
@@ -514,6 +513,17 @@
    "n": 29
   },
   {
+   "id": "strangman",
+   "title": "Strangman Banner",
+   "by": "Artist to be confirmed",
+   "area": "town",
+   "lat": -34.18177,
+   "lng": 139.98652,
+   "text": "Details and photo to come. Hear its story on the Storytowns audio tour.",
+   "audio": true,
+   "n": 30
+  },
+  {
    "id": "kookaburra",
    "title": "Kookaburra mural",
    "by": "Jarrod Loxton",
@@ -522,7 +532,7 @@
    "lng": 139.988606,
    "image": "/images/uploads/art-map/kookaburra.jpg",
    "text": "Kookaburras painted around an old concrete water pipe.",
-   "n": 30
+   "n": 31
   },
   {
    "id": "child-dog",
@@ -533,7 +543,7 @@
    "lng": 139.988885,
    "image": "/images/uploads/art-map/child-dog.jpg",
    "text": "Two small figures in welded steel, just off the path.",
-   "n": 31
+   "n": 32
   },
   {
    "id": "pelican-shelter",
@@ -544,7 +554,7 @@
    "lng": 139.991434,
    "image": "/images/uploads/art-map/pelican-shelter.jpg",
    "text": "Look up. A steel pelican has the best view of the river.",
-   "n": 32
+   "n": 33
   },
   {
    "id": "murray",
@@ -555,7 +565,7 @@
    "lng": 139.991434,
    "image": "/images/uploads/art-map/murray-seat.jpg",
    "text": "Sit down beside Murray and his birds.",
-   "n": 33
+   "n": 34
   },
   {
    "id": "donation-bird",
@@ -566,7 +576,7 @@
    "lng": 139.991051,
    "image": "/images/uploads/art-map/donation-bird.jpg",
    "text": "Perched on the Rotary donation box.",
-   "n": 34
+   "n": 35
   },
   {
    "id": "walk-sign",
@@ -577,7 +587,7 @@
    "lng": 139.991033,
    "image": "/images/uploads/art-map/walk-sign.jpg",
    "text": "A steel pelican frames the view of the silos.",
-   "n": 35
+   "n": 36
   },
   {
    "id": "silos",
@@ -589,7 +599,7 @@
    "image": "/images/uploads/art-map/silos-road.jpg",
    "text": "Jimmy Dvate's yabby and Garry Duncan's river scene. There is more on the other side.",
    "audio": true,
-   "n": 36
+   "n": 37
   },
   {
    "id": "silos-river",
@@ -600,7 +610,7 @@
    "lng": 139.99136,
    "image": "/images/uploads/art-map/silos.jpg",
    "text": "Jimmy Dvate's regent parrot and Garry Duncan's river trees, seen from the Cliff Top Walk.",
-   "n": 37
+   "n": 38
   },
   {
    "id": "woman",
@@ -611,7 +621,7 @@
    "lng": 139.992618,
    "image": "/images/uploads/art-map/woman-pointing.jpg",
    "text": "She points the way along the cliff top.",
-   "n": 38
+   "n": 39
   },
   {
    "id": "pelican-path",
@@ -622,7 +632,7 @@
    "lng": 139.992586,
    "image": "/images/uploads/art-map/pelican-path.jpg",
    "text": "A welded steel pelican at ground level.",
-   "n": 39
+   "n": 40
   },
   {
    "id": "bin-gallery",
