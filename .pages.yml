@@ -442,7 +442,7 @@ content:
       - name: hours
         label: Opening hours
         type: object
-        description: "Times are 24-hour, e.g. 14:30 for 2:30pm."
+        description: "If the portal's hours are switched on (portal: Settings > Website), change hours there instead; these are then only a backup. Times are 24-hour, e.g. 14:30 for 2:30pm."
         list:
           min: 7
           max: 7
@@ -468,7 +468,7 @@ content:
       - name: closures
         label: Temporary closures
         type: object
-        description: Shows a banner across the top of every page between these dates, then disappears by itself.
+        description: "If the portal's hours are switched on, add closures there instead (Roster > Closures). Shows a banner across the top of every page between these dates, then disappears by itself."
         list:
           collapsible:
             collapsed: true

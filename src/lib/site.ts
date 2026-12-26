@@ -1,7 +1,18 @@
-import settings from '../data/settings.json';
+import saved from '../data/settings.json';
 import { getCollection } from 'astro:content';
 
-export { settings };
+// Opening hours and closures come from the volunteer portal once it is switched on there
+// (portal: Settings › Website). The portal saves them to src/data/portal-hours.json.
+// Without that file, the hours and closures in Site Settings are used as before.
+type Closure = { from: string; to: string; message: string; showFrom?: string };
+type PortalHours = {
+  hours: Array<{ day: string; closed: boolean; open: string; close: string }>;
+  closures: Closure[];
+  extraOpenings: Array<{ date: string; name: string; from: string; to: string }>;
+};
+const portal = Object.values(import.meta.glob<PortalHours>('../data/portal-hours.json', { eager: true, import: 'default' }))[0];
+
+export const settings = portal?.hours?.length === 7 ? { ...saved, hours: portal.hours, closures: portal.closures ?? [] } : saved;
 
 const TZ = 'Australia/Adelaide';
 
@@ -65,12 +76,16 @@ export async function datedByStatus<C extends 'events' | 'workshops'>(name: C) {
   return { upcoming, past };
 }
 
-/** Closures whose date range includes today. */
+/** Closures to show in the banner today. The portal can ask for a few days' notice (showFrom). */
 export function activeClosures() {
   const today = todayISO();
-  return (settings.closures as Array<{ from: string; to: string; message: string }>).filter(
-    (c) => c.from && c.to && c.from <= today && c.to >= today,
-  );
+  return (settings.closures as Closure[]).filter((c) => c.from && c.to && (c.showFrom || c.from) <= today && c.to >= today);
+}
+
+/** One-off extra openings from the portal (late night shopping and the like), soonest first. */
+export function extraOpenings() {
+  const today = todayISO();
+  return (portal?.extraOpenings ?? []).filter((x) => x.date >= today);
 }
 
 /** JSON for a <script type="application/ld+json"> tag. Escapes "<" so content can never close the tag early. */
