@@ -79,7 +79,7 @@ content:
         label: Type of event
         type: select
         options:
-          values: [Exhibition opening, Artist talk, Demonstration, Special event, Market, Other]
+          values: [Exhibition opening, Artist talk, Workshop, Demonstration, Special event, Market, Other]
       - name: date
         label: Date
         type: date
