@@ -2,21 +2,27 @@
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import { datedByStatus, longDate, timeRange, tone, iso, schemaDateTime, galleryPlace, organiser } from '../../lib/site';
-const { upcoming } = await datedByStatus('workshops');
+// Workshops come from their own section of the admin page, and from events of type "Workshop".
+const listed = (await datedByStatus('workshops')).upcoming.map((w) => ({ ...w.data, bookingLink: '' }));
+const fromEvents = (await datedByStatus('events')).upcoming
+  .filter((e) => e.data.type === 'Workshop')
+  .map((e) => ({ ...e.data, medium: '', audience: '', tutor: '', places: '', cost: e.data.price }));
+const upcoming = [...listed, ...fromEvents].sort((a, b) => +a.date - +b.date);
 const schema = upcoming.map((w) => {
-  const day = iso(w.data.date);
+  const day = iso(w.date);
   return {
     '@type': 'Event',
-    name: w.data.title,
-    ...(w.data.summary && { description: w.data.summary }),
-    startDate: schemaDateTime(day, w.data.startTime),
-    ...(w.data.endTime && { endDate: schemaDateTime(day, w.data.endTime) }),
+    name: w.title,
+    ...(w.summary && { description: w.summary }),
+    startDate: schemaDateTime(day, w.startTime),
+    ...(w.endTime && { endDate: schemaDateTime(day, w.endTime) }),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: galleryPlace(),
     organizer: organiser(),
-    ...(w.data.tutor && { performer: { '@type': 'Person', name: w.data.tutor } }),
-    ...(w.data.image && { image: [new URL(w.data.image, Astro.site).href] }),
+    ...(w.bookingLink.startsWith('http') && { url: w.bookingLink }),
+    ...(w.tutor && { performer: { '@type': 'Person', name: w.tutor } }),
+    ...(w.image && { image: [new URL(w.image, Astro.site).href] }),
   };
 });
 ---
@@ -32,18 +38,18 @@ const schema = upcoming.map((w) => {
     <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px">
       {upcoming.map((w, i) => (
         <article class="workshop">
-          <div class="workshop__media"><Photo src={w.data.image} alt="" label="Workshop photo" colour={tone(i + 2)} /></div>
+          <div class="workshop__media"><Photo src={w.image} alt="" label="Workshop photo" colour={tone(i + 2)} /></div>
           <div class="workshop__body">
-            {(w.data.medium || w.data.audience) && <p class="card__meta" style="margin:0">{[w.data.medium, w.data.audience].filter(Boolean).join(' · ')}</p>}
-            <h2 style="font-size: 22px; font-weight: 600">{w.data.title}</h2>
-            {w.data.summary && <p>{w.data.summary}</p>}
+            {(w.medium || w.audience) && <p class="card__meta" style="margin:0">{[w.medium, w.audience].filter(Boolean).join(' · ')}</p>}
+            <h2 style="font-size: 22px; font-weight: 600">{w.title}</h2>
+            {w.summary && <p>{w.summary}</p>}
             <dl class="facts">
-              {w.data.tutor && <div><dt>Tutor</dt><dd>{w.data.tutor}</dd></div>}
-              <div><dt>When</dt><dd>{longDate(w.data.date)}{w.data.startTime && <><br />{timeRange(w.data.startTime, w.data.endTime)}</>}</dd></div>
-              {w.data.cost && <div><dt>Cost</dt><dd>{w.data.cost}</dd></div>}
-              {w.data.places && <div><dt>Places</dt><dd>{w.data.places}</dd></div>}
+              {w.tutor && <div><dt>Tutor</dt><dd>{w.tutor}</dd></div>}
+              <div><dt>When</dt><dd>{longDate(w.date)}{w.startTime && <><br />{timeRange(w.startTime, w.endTime)}</>}</dd></div>
+              {w.cost && <div><dt>Cost</dt><dd>{w.cost}</dd></div>}
+              {w.places && <div><dt>Places</dt><dd>{w.places}</dd></div>}
             </dl>
-            <div style="margin-top: auto; padding-top: 12px"><a class="btn btn--solid" href="/contact-visit/#enquire">Book a place</a></div>
+            <div style="margin-top: auto; padding-top: 12px"><a class="btn btn--solid" href={w.bookingLink || '/contact-visit/#enquire'}>Book a place</a></div>
           </div>
         </article>
       ))}

@@ -13,6 +13,7 @@ Built with [Astro](https://astro.build), hosted free on Cloudflare, and edited t
 
 Tips:
 - **Draft** hides an entry from the live site until you're ready.
+- An event with the type **Workshop** shows on both the Events and Workshops pages, so you only need to enter it once.
 - Finished exhibitions, events and workshops move to "Past" automatically. You don't need to delete them.
 - **Temporary closures** (in Site Settings) show a banner across every page between two dates, then disappear by themselves.
 - Times are 24-hour, e.g. `14:30` for 2:30pm.
