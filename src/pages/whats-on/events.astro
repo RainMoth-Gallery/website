@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
 import SocialIcons from '../../components/SocialIcons.astro';
 import { datedByStatus, dayNum, monthShort, longDate, timeRange, tone, iso, schemaDateTime, galleryPlace, organiser } from '../../lib/site';
 const { upcoming, past } = await datedByStatus('events');
@@ -41,6 +42,7 @@ const schema = upcoming.map((e) => {
           <p>{[longDate(e.data.date), timeRange(e.data.startTime, e.data.endTime), e.data.price].filter(Boolean).join(' · ')}</p>
           {e.data.summary && <p class="muted">{e.data.summary}</p>}
         </div>
+        {e.data.image && <div class="dated__photo"><Photo src={e.data.image} alt="" sizes="200px" /></div>}
         <a class="btn" href={e.data.bookingLink || '/contact-visit/#enquire'}>{e.data.bookingLink ? 'Book' : 'RSVP'}</a>
       </article>
     ))}

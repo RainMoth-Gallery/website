@@ -1,6 +1,7 @@
 ---
-import { settings, time12 } from '../lib/site';
+import { settings, time12, timeRange, extraOpenings, longDate } from '../lib/site';
 const hours = settings.hours as Array<{ day: string; closed: boolean; open: string; close: string }>;
+const extras = extraOpenings();
 ---
 <table class="hours">
   <caption class="visually-hidden">Opening hours</caption>
@@ -13,4 +14,10 @@ const hours = settings.hours as Array<{ day: string; closed: boolean; open: stri
     ))}
   </tbody>
 </table>
+{extras.length > 0 && (
+  <div class="hours-note">
+    <p>Also open:</p>
+    {extras.map((x) => <p>{longDate(new Date(x.date))}, {timeRange(x.from, x.to)}{x.name && ` (${x.name})`}</p>)}
+  </div>
+)}
 {settings.hoursNote && <p class="hours-note">{settings.hoursNote}</p>}
