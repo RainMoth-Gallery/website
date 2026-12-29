@@ -7,3 +7,8 @@ dist/
 # Made by scripts/resize-images.mjs on every build
 public/_resized/
 .image-sizes.json
+
+# AI agent instructions (kept on this PC only)
+AGENTS.md
+CLAUDE.md
+GEMINI.md

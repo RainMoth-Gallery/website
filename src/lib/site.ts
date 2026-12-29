@@ -127,9 +127,9 @@ export function excerpt(html: string, max = 220): string {
   const text = html
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&#39;|&rsquo;/g, "'")
     .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
+    .replace(/&amp;/g, '&') // last, so "&amp;quot;" stays as the text "&quot;"
     .replace(/\s+/g, ' ')
     .trim();
   if (text.length <= max) return text;
