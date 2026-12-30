@@ -1,0 +1,55 @@
+{
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Tuesday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Wednesday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Thursday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Friday",
+      "closed": false,
+      "open": "10:30",
+      "close": "14:30"
+    },
+    {
+      "day": "Saturday",
+      "closed": false,
+      "open": "10:00",
+      "close": "13:00"
+    },
+    {
+      "day": "Sunday",
+      "closed": true,
+      "open": "",
+      "close": ""
+    }
+  ],
+  "closures": [
+    {
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "showFrom": "2026-12-29",
+      "message": "The gallery is closed on Friday 1 January 2027 (New Year's Day)."
+    }
+  ],
+  "extraOpenings": []
+}
