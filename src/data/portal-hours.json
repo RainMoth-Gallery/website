@@ -49,6 +49,12 @@
       "to": "2027-01-01",
       "showFrom": "2026-12-29",
       "message": "The gallery is closed on Friday 1 January (New Year's Day)."
+    },
+    {
+      "from": "2027-01-26",
+      "to": "2027-01-26",
+      "showFrom": "2027-01-23",
+      "message": "The gallery is closed on Tuesday 26 January (Australia Day)."
     }
   ],
   "extraOpenings": []
